@@ -1,0 +1,8 @@
+# إعداد Cloudflare Pages: الواجهة في public/ والدوال في functions/.
+name = "osh-dictionary"
+pages_build_output_dir = "public"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# أضف KV Namespace من Cloudflare Pages Settings > Functions > KV namespace bindings
+# باسم QUOTA. لا تضع معرّفًا تجريبيًا هنا.

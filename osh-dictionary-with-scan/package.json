@@ -1,0 +1,14 @@
+{
+  "name": "osh-smart-shield",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "jsdom": "31.0.1"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "npx wrangler pages dev public",
+    "deploy": "npx wrangler pages deploy public"
+  }
+}

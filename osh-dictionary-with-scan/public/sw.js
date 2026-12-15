@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v32-zarqaa-demo2";
+var VERSION = "osh-dict-sample-v36-assessment-certs";
 var ASSETS = [
   "./",
   "index.html",
@@ -14,7 +14,10 @@ var ASSETS = [
   "vitality.css",
   "report.js",
   "report.css",
+  "mobile-fix.css",
   "hub.js",
+  "cert.js",
+  "vendor/qrcode.js",
   "supabase-config.js",
   "supabase-cloud.js",
   "supabase-data.js",

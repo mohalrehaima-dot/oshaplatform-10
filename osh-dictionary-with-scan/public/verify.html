@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من الشهادة — الدرع الذكي</title>
+<style>
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-700-normal.woff2) format("woff2");font-weight:700}
+:root{--navy:#0B1F3A;--gold:#B8893B;--cyan:#0E8FB5;--ok:#1b7f4b;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh}
+header{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px;border-bottom:4px solid var(--gold)}
+header img{height:54px;max-width:150px;object-fit:contain}header img.brandmark{height:58px;max-width:58px}header img.platformmark{height:64px;max-width:64px}header b{font-size:1.15rem;text-align:center}
+main{max-width:640px;margin:22px auto;padding:0 16px}
+.box{background:#FBF8F0;color:var(--navy);border-radius:14px;padding:20px;border:3px solid var(--gold)}
+input{width:100%;padding:13px;font-size:1.05rem;border-radius:10px;border:1px solid #99a;direction:ltr;text-align:center;font-family:inherit}
+button{margin-top:10px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--cyan);color:#fff;font-weight:700;font-size:1rem;font-family:inherit}
+.st{font-size:1.35rem;font-weight:700;margin:0 0 10px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+dl{margin:0}dt{color:#556;font-size:.9rem;margin-top:10px}dd{margin:2px 0 0;font-weight:700;font-size:1.1rem}
+small{display:block;margin-top:14px;color:#556;line-height:1.7}
+</style></head><body>
+<header><img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء العالي للتدريب"><b>التحقق من شهادات الدرع الذكي</b><img class="brandmark" src="shield.webp" alt="شعار الدرع الذكي"><img class="platformmark" src="logo.webp" alt="هوية منصة الدرع الذكي"></header>
+<main><div class="box">
+<label for="s">الرقم التسلسلي للشهادة</label>
+<input id="s" placeholder="ZA-2026-XXXXXXXXXX" autocomplete="off" autocapitalize="characters">
+<button id="go">تحقّق</button>
+<div id="out" aria-live="polite"></div>
+</div></main>
+<script src="vendor/supabase-js-2.119.0.umd.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+(function(){
+  var cfg=window.OSH_SUPABASE_CONFIG||{},out=document.getElementById("out"),inp=document.getElementById("s"),cl=null;
+  function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+  function row(dl,k,v){var a=document.createElement("dt"),b=document.createElement("dd");a.textContent=k;b.textContent=v;dl.appendChild(a);dl.appendChild(b)}
+  function msg(cls,t,sub){out.innerHTML="";var p=document.createElement("p");p.className="st "+cls;p.textContent=t;out.appendChild(p);if(sub){var s=document.createElement("small");s.textContent=sub;out.appendChild(s)}}
+  function check(){
+    var v=inp.value.trim().toUpperCase();if(!/^ZA-\d{4}-[A-Z0-9]{10}$/.test(v)){msg("bad","رقم غير صالح","اكتب الرقم كما هو مطبوع على الشهادة، مثل ZA-2026-XXXXXXXXXX.");return}
+    if(!cl){msg("bad","تعذر الاتصال بخدمة التحقق","تحقق من الإنترنت ثم أعد المحاولة.");return}
+    msg("","جارٍ التحقق…");
+    cl.rpc("verify_certificate",{p_serial:v}).then(function(r){
+      if(r.error){msg("bad","تعذر التحقق الآن","حاول لاحقًا.");return}
+      var d=r.data&&r.data[0];
+      if(!d){msg("bad","شهادة غير موجودة","لا يوجد في السجل شهادة بهذا الرقم. قد تكون الشهادة مزوّرة أو الرقم مكتوبًا بخطأ.");return}
+      out.innerHTML="";var p=document.createElement("p");
+      if(d.v_revoked){p.className="st bad";p.textContent="شهادة ملغاة"}else{p.className="st ok";p.textContent="✓ شهادة صحيحة وموثّقة"}
+      out.appendChild(p);var dl=document.createElement("dl");
+      row(dl,"اسم الحاصل على الشهادة",d.v_name);row(dl,"الاختبار",d.v_title);
+      row(dl,"النتيجة",ar(Number(d.v_score))+" من "+ar(Number(d.v_max))+" ("+ar(d.v_pct)+"٪)");
+      row(dl,"تاريخ الإصدار",ar(new Date(d.v_issued).toLocaleDateString("en-GB")));
+      row(dl,"الجهة",d.v_institution);if(d.v_revoked&&d.v_reason)row(dl,"سبب الإلغاء",d.v_reason);
+      out.appendChild(dl);
+      var s=document.createElement("small");s.textContent=d.v_verified?"درجة الاختبار محسوبة على الخادم.":"درجة الاختبار سُجّلت من تطبيق المتدرب ولم تُحسب على الخادم.";out.appendChild(s);
+    },function(){msg("bad","تعذر الاتصال بخدمة التحقق")});
+  }
+  document.getElementById("go").onclick=check;inp.onkeydown=function(e){if(e.key==="Enter")check()};
+  try{if(window.supabase&&cfg.url)cl=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:false}})}catch(e){}
+  var q=new URLSearchParams(location.search).get("s");if(q){inp.value=q;check()}
+})();
+</script></body></html>

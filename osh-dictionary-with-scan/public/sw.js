@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v36-assessment-certs";
+var VERSION = "osh-dict-sample-v40-navygold";
 var ASSETS = [
   "./",
   "index.html",
@@ -17,6 +17,8 @@ var ASSETS = [
   "mobile-fix.css",
   "hub.js",
   "cert.js",
+  "director-signature.png",
+  "mobile-fix.js",
   "vendor/qrcode.js",
   "supabase-config.js",
   "supabase-cloud.js",

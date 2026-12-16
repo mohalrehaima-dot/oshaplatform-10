@@ -1,4 +1,4 @@
-/* شهادات اجتياز الاختبارات — معهد أكاديمية الزرقاء العالي للتدريب × الدرع الذكي */
+ /* شهادات اجتياز الاختبارات — معهد أكاديمية الزرقاء العالي للتدريب × الدرع الذكي */
 (function () {
   var CERT = {
     institute: "معهد أكاديمية الزرقاء العالي للتدريب",
@@ -159,41 +159,52 @@
     var f = window.OSHData && OSHData.flush ? OSHData.flush().catch(function () {}) : Promise.resolve();
     return f.then(go).then(function (r) { if (r.error) throw r.error; var x = r.data && r.data[0]; if (!x) throw { message: "x" }; return x; });
   }
+  var ISSUED = {}, AUTO = {};
   function open(d) {
-    var ov = document.createElement("div");
+    if (document.getElementById("cert-ov")) return;
+    var ov = document.createElement("div"); ov.id = "cert-ov";
     ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(5,12,25,.92);overflow:auto;padding:16px;direction:rtl;font-family:Tajawal,sans-serif;color:#fff";
     var saved = ""; try { saved = (window.PF && PF.p && PF.p.n) || localStorage.getItem("osh_cert_name") || ""; } catch (e) {}
-    ov.innerHTML = '<div style="max-width:900px;margin:0 auto"><h3 style="margin:0 0 8px">شهادة اجتياز الاختبار</h3>'
-      + '<label style="display:block;margin:6px 0">اسمك الكامل كما سيُسجَّل في الشهادة (لا يمكن تغييره بعد الإصدار)</label>'
+    ov.innerHTML = '<div style="max-width:900px;margin:0 auto"><h3 style="margin:0 0 4px">🎉 مبارك! اجتزت الاختبار</h3><p style="margin:0 0 8px;color:#f3d98b">' + String(d.title || "").replace(/</g, "&lt;") + ' — ' + ar(Math.round(d.score * 100 / d.max)) + '٪</p>'
+      + '<label style="display:block;margin:6px 0">اكتب اسمك الكامل كما تريده في الشهادة، وراجعه جيدًا قبل التأكيد (لا يمكن تغييره بعد الإصدار)</label>'
       + '<input id="cert-n" value="' + saved.replace(/"/g, "&quot;") + '" style="width:100%;padding:12px;font-size:1.1rem;border-radius:10px;border:0;box-sizing:border-box">'
-      + '<div style="margin:10px 0"><button id="cert-mk" style="padding:12px 18px;border-radius:10px;border:0;background:#B8893B;color:#fff;font-weight:700">إصدار الشهادة</button> '
+      + '<div style="margin:10px 0"><button id="cert-mk" style="padding:12px 18px;border-radius:10px;border:0;background:#B8893B;color:#fff;font-weight:700">تأكيد الاسم وإصدار الشهادة</button> '
       + '<button id="cert-x" style="padding:12px 18px;border-radius:10px;border:1px solid #fff;background:none;color:#fff">إغلاق</button></div>'
       + '<p id="cert-m" style="color:#ffd37a;margin:6px 0"></p><div id="cert-out"></div></div>';
     document.body.appendChild(ov);
     var m = ov.querySelector("#cert-m");
+    function show(x) {
+      var ni = ov.querySelector("#cert-n"), mk = ov.querySelector("#cert-mk"); ni.value = x.c_name; ni.disabled = true; mk.style.display = "none";
+        var o = { name: x.c_name, title: x.c_title, score: Number(x.c_score), max: Number(x.c_max), pct: x.c_pct, date: ar(new Date(x.c_issued).toLocaleDateString("en-GB")), dateL: (function (d) { return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); })(new Date(x.c_issued)), serial: x.c_serial };
+      return draw(o).then(function (cv) {
+        m.textContent = "";
+        var out = ov.querySelector("#cert-out"); out.innerHTML = "";
+        cv.style.cssText = "width:100%;border-radius:8px;margin-top:8px"; out.appendChild(cv);
+        var b = document.createElement("div"); b.style.margin = "10px 0";
+        b.innerHTML = '<button id="cert-p" style="padding:12px 18px;border-radius:10px;border:0;background:#B8893B;color:#fff;font-weight:700">تنزيل PDF</button> <button id="cert-d" style="padding:12px 18px;border-radius:10px;border:0;background:#0E8FB5;color:#fff;font-weight:700">تنزيل صورة</button>';
+        out.appendChild(b);
+        b.querySelector("#cert-d").onclick = function () { dl(cv, o); }; b.querySelector("#cert-p").onclick = function () { pdf(cv, o); };
+      });
+    }
     ov.querySelector("#cert-x").onclick = function () { ov.remove(); };
     ov.querySelector("#cert-mk").onclick = function () {
       var nm = ov.querySelector("#cert-n").value.trim(); if (nm.length < 3) { m.textContent = MSG.invalid_name; return; }
       m.textContent = "جارٍ إصدار الشهادة وتسجيلها…";
       issue(d, nm).then(function (x) {
         try { localStorage.setItem("osh_cert_name", x.c_name); } catch (e) {}
-        var o = { name: x.c_name, title: x.c_title, score: Number(x.c_score), max: Number(x.c_max), pct: x.c_pct, date: ar(new Date(x.c_issued).toLocaleDateString("en-GB")), dateL: (function (d) { return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); })(new Date(x.c_issued)), serial: x.c_serial };
-        return draw(o).then(function (cv) {
-          m.textContent = "";
-          var out = ov.querySelector("#cert-out"); out.innerHTML = "";
-          cv.style.cssText = "width:100%;border-radius:8px;margin-top:8px"; out.appendChild(cv);
-          var b = document.createElement("div"); b.style.margin = "10px 0";
-          b.innerHTML = '<button id="cert-p" style="padding:12px 18px;border-radius:10px;border:0;background:#B8893B;color:#fff;font-weight:700">تنزيل PDF</button> <button id="cert-d" style="padding:12px 18px;border-radius:10px;border:0;background:#0E8FB5;color:#fff;font-weight:700">تنزيل صورة</button>';
-          out.appendChild(b);
-          b.querySelector("#cert-d").onclick = function () { dl(cv, o); }; b.querySelector("#cert-p").onclick = function () { pdf(cv, o); };
-        });
+        if (d.rid) ISSUED[d.rid] = x;
+        return show(x);
       }).catch(function (e) { m.textContent = errText(e); });
     };
-    if (saved.length >= 3) ov.querySelector("#cert-mk").click();
+    /* لا إصدار تلقائي: يكتب المتدرب اسمه ويؤكده بنفسه بعد كل اختبار */
+    var prev = d.rid && ISSUED[d.rid]; if (prev) show(prev);
+    else setTimeout(function () { var i = ov.querySelector("#cert-n"); if (i) { i.focus(); i.select(); } }, 50);
   }
   /* زر الشهادة: يظهر فقط عند 70٪ فأكثر */
   function btn(title, score, max, rid) {
     var pct = Math.round(score * 100 / max); if (pct < CERT.passPct) return "";
+    /* عند النجاح تُفتح نافذة الشهادة تلقائيًا مرة واحدة لكل نتيجة */
+    if (rid && !AUTO[rid]) { AUTO[rid] = 1; setTimeout(function () { open({ title: title, score: score, max: max, rid: rid }); }, 600); }
     return '<button class="more" style="width:100%;background:#B8893B;color:#fff;font-weight:700" data-cert="1" data-ct="' + String(title).replace(/"/g, "&quot;") + '" data-cs="' + score + '" data-cm="' + max + '" data-cr="' + (rid || "") + '">🎓 احصل على شهادة الاجتياز</button>';
   }
   window.OSHCert = { config: CERT, open: open, btn: btn, draw: draw, pdfBlob: pdfBlob };

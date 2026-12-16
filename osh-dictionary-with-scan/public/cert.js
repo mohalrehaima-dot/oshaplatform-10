@@ -148,16 +148,31 @@
   };
   function errText(e) {
     var m = (e && (e.message || "")) + " " + (e && e.code || "");
-    for (var k in MSG) if (m.indexOf(k) >= 0) return MSG[k];
+    var why = e && (e.detail ? (typeof e.detail === "string" ? e.detail : (e.detail.message || JSON.stringify(e.detail))) : "");
+    var tag = " [" + (why ? why + " · " : "") + String(e && e.rid || "").slice(0, 8) + "]";
+    for (var k in MSG) if (m.indexOf(k) >= 0) return MSG[k] + (k === "result_not_found" ? tag : "");
     if (/PGRST202|issue_certificate/.test(m)) return "خدمة الشهادات غير مفعّلة بعد على الخادم (ملف 006_certificates.sql).";
-    return "تعذر إصدار الشهادة الآن. حاول لاحقًا.";
+    return "تعذر إصدار الشهادة الآن. حاول لاحقًا. [" + String((e && e.message) || "").slice(0, 80) + "]";
   }
   function issue(d, name) {
     if (!window.OSHCloud || !OSHCloud.client() || !(OSHCloud.getState().session)) return Promise.reject({ message: "not_authenticated" });
-    if (!d.rid) return Promise.reject({ message: "result_not_found" });
-    var go = function () { return OSHCloud.client().rpc("issue_certificate", { p_result_id: d.rid, p_name: name }); };
-    var f = window.OSHData && OSHData.flush ? OSHData.flush().catch(function () {}) : Promise.resolve();
-    return f.then(go).then(function (r) { if (r.error) throw r.error; var x = r.data && r.data[0]; if (!x) throw { message: "x" }; return x; });
+    /* إن وصلت النافذة بلا معرّف نتيجة نُنشئ نتيجة جديدة ونحفظها الآن */
+    var rid = d.rid || (window.oshCloudResult ? oshCloudResult(d.title, d.score, d.max) : "");
+    if (!rid) return Promise.reject({ message: "result_not_found", detail: "no_rid" });
+    d.rid = rid;
+    var flush = function () { return window.OSHData && OSHData.flush ? OSHData.flush().catch(function () {}) : Promise.resolve(); };
+    var go = function () { return OSHCloud.client().rpc("issue_certificate", { p_result_id: rid, p_name: name }); };
+    function notFound(r) { return r && r.error && /result_not_found/.test(String(r.error.message || "")); }
+    return flush().then(go).then(function (r) {
+      if (!notFound(r)) return r;
+      /* لم تصل النتيجة للخادم: نعيد حفظها بالمعرّف نفسه ثم نكرر الإصدار مرة واحدة */
+      if (!(window.OSHData && OSHData.saveResult)) return r;
+      return OSHData.saveResult({ id: rid, name: d.title, score: d.score, max: d.max, details: { source: "app", retry: 1 } })
+        .then(function (sv) { if (sv && sv.error) { r.error.detail = sv.error; return r; } return flush().then(go); });
+    }).then(function (r) {
+      if (r.error) { r.error.rid = rid; throw r.error; }
+      var x = r.data && r.data[0]; if (!x) throw { message: "x" }; return x;
+    });
   }
   var ISSUED = {}, AUTO = {};
   function open(d) {

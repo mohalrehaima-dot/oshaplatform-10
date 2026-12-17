@@ -1,4 +1,4 @@
- /* شهادات اجتياز الاختبارات — معهد أكاديمية الزرقاء العالي للتدريب × الدرع الذكي */
+/* شهادات اجتياز الاختبارات — معهد أكاديمية الزرقاء العالي للتدريب × الدرع الذكي */
 (function () {
   var CERT = {
     institute: "معهد أكاديمية الزرقاء العالي للتدريب",
@@ -8,6 +8,7 @@
     center: "",            // اكتب هنا اسم «مركز الاستجابة السريعة» الرسمي ليظهر في الشهادة
     accredited: false,     // اجعلها true بعد موافقة المعهد رسميًا على اعتماد الشهادة
     passPct: 70,
+    trialTitle: "دبلوم السلامة والصحة المهنية", // شهادة تجريبية بلا حساب لهذا الاختبار فقط
     signatureImg: "director-signature.png"  // ضع توقيعك PNG بخلفية شفافة بهذا الاسم في مجلد public
   };
   var W = 1754, H = 1240, NAVY = "#0B1F3A", GOLD = "#B8893B", CREAM = "#FBF8F0", CYAN = "#0E8FB5";
@@ -94,15 +95,23 @@
       if (zq) { var zw = 640, zh = zw * zq.height / zq.width; c.drawImage(zq, 960, 150 - zh / 2, zw, zh); }
       /* العنوان */
       banner(c, W / 2, 335, 900, 112);
-      txt(c, CERT.accredited ? "شهادة اجتياز اختبار معتمدة" : "شهادة اجتياز اختبار", W / 2, 360, 66, "#fff", 800);
-      txt(c, "يشهد " + CERT.institute + (CERT.center ? " بالتعاون مع " + CERT.center : "") + "، بأن المتدرب/ة:", W / 2, 465, 38, INK, 700);
+      txt(c, o.trial ? "شهادة اجتياز تجريبية" : CERT.accredited ? "شهادة اجتياز اختبار معتمدة" : "شهادة اجتياز اختبار", W / 2, 360, 66, "#fff", 800);
+      txt(c, o.trial ? "نموذج للتجربة، يبيّن أن المتدرب/ة:" : "يشهد " + CERT.institute + (CERT.center ? " بالتعاون مع " + CERT.center : "") + "، بأن المتدرب/ة:", W / 2, 465, 38, INK, 700);
       banner(c, W / 2, 570, 1060, 124, true);
       fit(c, o.name, W / 2, 598, 90, INK, 800, 880);
       txt(c, "قد اجتاز بنجاح", W / 2, 700, 42, INK, 800);
             banner(c, W / 2, 805, 1180, 124);
       fit(c, o.title, W / 2, 828, 66, "#fff", 800, 940);
       txt(c, "وذلك بعد اجتياز الاختبار بنتيجة " + ar(o.score) + " من " + ar(o.max) + " (" + ar(o.pct) + "٪)،", W / 2, 925, 36, INK, 700);
-      txt(c, "وفقًا للضوابط المعتمدة لدى المعهد.", W / 2, 972, 36, INK, 700);
+      txt(c, o.trial ? "شهادة غير معتمدة وغير قابلة للتحقق." : "وفقًا للضوابط المعتمدة لدى المعهد.", W / 2, 972, 36, INK, 700);
+      /* النسخة التجريبية: علامة مائية، بلا توقيع ولا ختم ولا QR */
+      if (o.trial) {
+        c.save(); c.translate(W / 2, H / 2); c.rotate(-.42); c.globalAlpha = .17;
+        txt(c, "نسخة تجريبية – غير معتمدة", 0, 0, 122, "#B00020", 800); c.restore();
+        txt(c, "تاريخ الاجتياز:", W / 2, 1075, 30, "#7a5a14", 700);
+        c.direction = "ltr"; txt(c, o.dateL + " م", W / 2, 1125, 34, INK, 800); c.direction = "rtl";
+        return cv;
+      }
       /* التذييل: توقيع | ختم | بيانات + QR */
       var y0 = 1030;
       txt(c, CERT.directorTitle, 330, y0, 34, INK, 700);
@@ -175,6 +184,9 @@
     });
   }
   var ISSUED = {}, AUTO = {};
+  function signedIn() { return !!(window.OSHCloud && OSHCloud.client() && OSHCloud.getState().session); }
+  function isTrial(d) { return d.title === CERT.trialTitle && d.score * 100 / d.max >= CERT.passPct && !signedIn(); }
+  function today() { var t = new Date(); return t.getFullYear() + "/" + String(t.getMonth() + 1).padStart(2, "0") + "/" + String(t.getDate()).padStart(2, "0"); }
   function open(d) {
     if (document.getElementById("cert-ov")) return;
     var ov = document.createElement("div"); ov.id = "cert-ov";
@@ -188,9 +200,14 @@
       + '<p id="cert-m" style="color:#ffd37a;margin:6px 0"></p><div id="cert-out"></div></div>';
     document.body.appendChild(ov);
     var m = ov.querySelector("#cert-m");
+    var trial = isTrial(d);
+    if (trial) {
+      ov.querySelector("label").textContent = "اكتب اسمك الكامل. هذه شهادة تجريبية غير معتمدة ولا يمكن التحقق منها؛ للشهادة المعتمدة سجّل من «حسابي» وأعد الاختبار.";
+      ov.querySelector("#cert-mk").textContent = "إنشاء الشهادة التجريبية";
+    }
     function show(x) {
-      var ni = ov.querySelector("#cert-n"), mk = ov.querySelector("#cert-mk"); ni.value = x.c_name; ni.disabled = true; mk.style.display = "none";
-        var o = { name: x.c_name, title: x.c_title, score: Number(x.c_score), max: Number(x.c_max), pct: x.c_pct, date: ar(new Date(x.c_issued).toLocaleDateString("en-GB")), dateL: (function (d) { return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); })(new Date(x.c_issued)), serial: x.c_serial };
+      var ni = ov.querySelector("#cert-n"), mk = ov.querySelector("#cert-mk"); ni.value = x.c_name; if (!x.trial) { ni.disabled = true; mk.style.display = "none"; }
+        var o = { name: x.c_name, title: x.c_title, score: Number(x.c_score), max: Number(x.c_max), pct: x.c_pct, date: ar(new Date(x.c_issued).toLocaleDateString("en-GB")), dateL: (function (d) { return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); })(new Date(x.c_issued)), serial: x.c_serial, trial: !!x.trial };
       return draw(o).then(function (cv) {
         m.textContent = "";
         var out = ov.querySelector("#cert-out"); out.innerHTML = "";
@@ -204,6 +221,13 @@
     ov.querySelector("#cert-x").onclick = function () { ov.remove(); };
     ov.querySelector("#cert-mk").onclick = function () {
       var nm = ov.querySelector("#cert-n").value.trim(); if (nm.length < 3) { m.textContent = MSG.invalid_name; return; }
+      if (trial) {
+        /* تُصنع على الجهاز فقط: لا تُرسل ولا تُسجَّل في السحابة */
+        try { localStorage.setItem("osh_cert_name", nm); } catch (e) {}
+        show({ trial: true, c_name: nm, c_title: d.title, c_score: d.score, c_max: d.max, c_pct: Math.round(d.score * 100 / d.max), c_issued: new Date(), c_serial: "TRIAL-" + today().replace(/\//g, "") })
+          .catch(function () { m.textContent = "تعذر إنشاء الشهادة. أعد المحاولة."; });
+        return;
+      }
       m.textContent = "جارٍ إصدار الشهادة وتسجيلها…";
       issue(d, nm).then(function (x) {
         try { localStorage.setItem("osh_cert_name", x.c_name); } catch (e) {}

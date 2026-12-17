@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
- var VERSION = "osh-dict-sample-v42-certretry";
+var VERSION = "osh-dict-sample-v43-mobile";
 var ASSETS = [
   "./",
   "index.html",

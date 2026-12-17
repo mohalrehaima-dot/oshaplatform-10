@@ -1,0 +1,154 @@
+/* ===== إصلاحات الجوال (v33) =====
+   1) الترويسة المضغوطة: العنوان في سطر واحد بدل أن يُعصر حرفًا حرفًا
+   2) منع التمرير الأفقي (حاوية .thm لم تكن تلتف فتوسّع الصفحة وتُخرج أزرار التنقل)
+   3) شريط تنقل ثابت يتّسع للأزرار الخمسة دائمًا */
+
+/* ---- منع التمرير الأفقي في كل الصفحات ---- */
+html,body{max-width:100%;overflow-x:clip}
+main,.pcard,.item{min-width:0;max-width:100%}
+.thm{flex-wrap:wrap}
+.thm .chip,.bds .bd{max-width:100%}
+.pcard,.item,.tile,.bd{overflow-wrap:anywhere}
+img,svg,canvas,table{max-width:100%}
+.cmp{table-layout:auto}
+
+/* ---- زر اتجاه الترجمة يخص صفحات القاموس فقط ---- */
+body[data-tab="ac"] #dir,body[data-tab="ck"] #dir,body[data-tab="pf"] #dir,body[data-tab="sb"] #dir,
+body[data-tab="os"] #dir,body[data-tab="tr"] #dir,body[data-tab="sc"] #dir,body[data-tab="scan"] #dir,
+body[data-tab="more"] #dir,body[data-tab="tools"] #dir{display:none!important}
+
+/* ---- شريط التنقل: خمسة أزرار بعرض متساوٍ دون تجاوز ---- */
+#nav{left:0;right:0;width:100%;box-sizing:border-box}
+.nb{min-width:0;flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb small.en{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+@media (max-width:600px){
+  /* ---------- الشاشات الداخلية: ترويسة بسطر واحد ---------- */
+  body:not([data-tab="home"]) header{padding:6px 12px 8px}
+  body:not([data-tab="home"]) .top.row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+  body:not([data-tab="home"]) .brand{flex:1 1 auto;min-width:0;gap:8px}
+  body:not([data-tab="home"]) .logo{width:24px;height:28px}
+  /* شارة الشراكة والشعار الفرعي تظهر في الرئيسية وشاشة البداية فقط */
+  body:not([data-tab="home"]) .pshp,
+  body:not([data-tab="home"]) .tagl,
+  body:not([data-tab="home"]) .brand::after{display:none!important}
+  /* العنوان ثنائي اللغة: عربي فوق وإنجليزي صغير تحته بدل صفّ يُسحق */
+  body:not([data-tab="home"]) h1{font-size:.95rem;line-height:1.25;flex:1 1 auto;min-width:0}
+  body:not([data-tab="home"]) h1 .bi{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;width:auto}
+  body:not([data-tab="home"]) h1 .bi .en{font-size:.66rem;opacity:.8;text-align:start;direction:ltr;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body:not([data-tab="home"]) .top.row>span{display:flex;flex:none;gap:4px}
+  body:not([data-tab="home"]) .hb{min-height:36px;min-width:36px}
+  /* زر اتجاه الترجمة يخص القاموس فقط */
+  body[data-mode="h"] #dir,body[data-mode="x"] #dir{display:none!important}
+  /* الاقتراحات تأخذ مساحة كبيرة: أخفها خارج الرئيسية */
+  body:not([data-tab="home"]) .sugg{display:none!important}
+  body:not([data-tab="home"]) .search{margin-top:6px}
+  body:not([data-tab="home"]) .search input{padding-block:8px}
+  body:not([data-tab="home"]) #mic,body:not([data-tab="home"]) #scb{min-height:38px;width:42px}
+
+  /* ---------- الرئيسية: شعار بجانب النص بدل عمود طويل ---------- */
+  body[data-tab="home"] .top.row{display:block}
+  body[data-tab="home"] .brand{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:12px;row-gap:2px;align-items:center;text-align:start;padding-inline-end:46px}
+  body[data-tab="home"] .brand::after{display:none!important}
+  body[data-tab="home"] .logo{grid-column:1;grid-row:1/4;width:50px;height:56px;align-self:center}
+  body[data-tab="home"] h1,body[data-tab="home"] .tagl,body[data-tab="home"] .pshp{grid-column:2;justify-self:start}
+  body[data-tab="home"] h1::before{font-size:clamp(1.35rem,6.2vw,1.7rem)}
+  body[data-tab="home"] h1::after{font-size:.88rem}
+  body[data-tab="home"] .tagl{margin:0}
+  body[data-tab="home"] .tagl::after{font-size:.78rem}
+  body[data-tab="home"] .pshp{margin-top:2px;padding:1px 8px;font-size:.62rem}
+  body[data-tab="home"] .pshp img{height:20px}
+  body[data-tab="home"] header{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  body[data-tab="home"] .hero{height:clamp(92px,12.5dvh,112px);margin:0 -14px -18px}
+  body[data-tab="home"] .search{padding:10px 14px 6px}
+}
+
+/* هواتف صغيرة جدًا */
+@media (max-width:360px){
+  .nb{font-size:.68rem;padding-inline:0}
+  .nb svg{width:22px;height:22px}
+  body:not([data-tab="home"]) h1{font-size:.88rem}
+  body[data-tab="home"] .logo{width:42px;height:48px}
+}
+
+/* ===== v37: تحسينات الجوال ===== */
+/* 1) منع سحب الصفحة يمينًا ويسارًا (المتصفحات التي لا تدعم overflow:clip) */
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+body{touch-action:pan-y pinch-zoom}
+.chips,.letters,.thm,.tw,.cmp-wrap{touch-action:pan-x pan-y}
+
+/* 2) شاشة البداية: شعار الزرقاء داخل الشارة وبحجم مضبوط
+      (قاعدة #sp img كانت تتغلب على .pshs img فيظهر الشعار بحجمه الأصلي ويخرج عن الحدود) */
+#sp .pshs{box-sizing:border-box;width:max-content;max-width:92vw;gap:10px;padding:8px 16px;flex-wrap:nowrap;overflow:hidden}
+#sp .pshs img{flex:none;display:block;width:auto;height:38px;max-width:58vw;max-height:none;object-fit:contain;filter:none}
+
+/* شارة الشراكة في الرئيسية */
+.pshp{overflow:hidden;max-width:100%}
+.pshp img{object-fit:contain;max-width:46vw}
+
+/* 3) القاموس: بدون «جرّب» وبدون زر التصوير */
+.sugg,#scb{display:none!important}
+
+/* 4) الترويسة تختفي عند النزول وتعود عند الصعود لتوفير مساحة القراءة */
+@media (max-width:600px){
+  header{transition:transform .22s ease}
+  body.hdr-off:not([data-tab="home"]) header{transform:translateY(-110%)}
+}
+
+/* ===== v43: ضبط الجوال — حسابي + الحساب السحابي + الترويسة الداخلية ===== */
+
+/* 1) منع الحركة يمينًا ويسارًا نهائيًا (الصفحة + اللوحات المنبثقة) */
+html,body{overscroll-behavior-x:none}
+#osh-cloud-panel,#osh-cloud-backdrop{overflow-x:hidden;max-width:100%;box-sizing:border-box}
+#osh-cloud-panel *{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#osh-cloud-panel select{width:100%;min-width:0;max-width:100%;padding:10px;border:1px solid var(--line,#ccd5e2);border-radius:9px;background:var(--bg,#fff);color:var(--ink,#17243a);font:inherit;font-size:14px;margin-top:6px}
+#osh-cloud-panel ul{padding-inline-start:0;list-style:none;margin:8px 0}
+#osh-cloud-panel li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line,#e1e6ed);line-height:1.6}
+#osh-cloud-panel li:first-child{border-top:0}
+#osh-cloud-panel h3{margin:16px 0 4px;font-size:16px}
+#osh-cloud-panel .osh-sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#osh-cloud-panel [dir="ltr"]{overflow-wrap:anywhere;word-break:break-all}
+
+/* 2) صفحات حسابي والإعدادات: لا شرائح قاموس جانبية، والشرائح تلتف بدل التمرير الأفقي */
+body[data-tab="pf"] #tabs,body[data-tab="pf"] #letters,body[data-tab="pf"] main>.note,
+body[data-tab="sb"] #tabs,body[data-tab="sb"] #letters,body[data-tab="sb"] main>.note,
+body[data-tab="ac"] #tabs,body[data-tab="ac"] #letters,body[data-tab="ac"] main>.note,
+body[data-tab="ck"] #tabs,body[data-tab="ck"] #letters,body[data-tab="ck"] main>.note,
+body[data-tab="more"] #tabs,body[data-tab="more"] #letters,body[data-tab="more"] main>.note,
+body[data-tab="tools"] #tabs,body[data-tab="tools"] #letters,body[data-tab="tools"] main>.note{display:none!important}
+.fin input,.pcard input,.pcard select,.pcard textarea{max-width:100%;min-width:0;box-sizing:border-box}
+.pcard{overflow:hidden}
+.rec{flex-wrap:wrap}
+.rec>span:first-child{min-width:0;flex:1 1 150px}
+.rec>span:last-child{display:flex;gap:6px;flex:none}
+
+/* 3) نافذة الحساب السحابي على الجوال: ورقة بعرض الشاشة تتمرر عموديًا فقط */
+@media (max-width:600px){
+  #osh-cloud-backdrop{padding:0;align-items:flex-end}
+  #osh-cloud-panel{width:100%;max-height:92dvh;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+  #osh-cloud-panel h2{font-size:18px;margin-top:0}
+  #osh-cloud-panel input{font-size:16px} /* يمنع تكبير الصفحة تلقائيًا في iPhone */
+  #osh-cloud-panel .osh-actions button{flex:1 1 130px}
+  #osh-cloud-panel li>button{flex:1 1 100%}
+
+  /* 4) ترويسة الصفحات الداخلية: سقف صارم للارتفاع مهما كانت إعدادات الجهاز */
+  body:not([data-tab="home"]) header{max-height:64px;overflow:hidden}
+  body:not([data-tab="home"]) .hero{display:none!important}
+  body:not([data-tab="home"]) .logo{width:24px!important;height:28px!important;max-height:28px}
+  body:not([data-tab="home"]) .brand img,body:not([data-tab="home"]) header img{max-height:30px;width:auto}
+}
+
+/* الهواتف الأفقية/القصيرة: الرئيسية لا تأخذ ثلث الشاشة */
+@media (max-height:520px) and (max-width:960px){
+  body[data-tab="home"] header{padding-block:6px!important}
+  body[data-tab="home"] .hero{display:none!important}
+  body[data-tab="home"] .logo{width:40px!important;height:46px!important}
+  body:not([data-tab="home"]) header{max-height:52px}
+}
+
+@media (max-height:520px) and (min-width:601px) and (max-width:960px){
+  body[data-tab="home"] .top.row{display:flex;align-items:center;gap:12px}
+  body[data-tab="home"] .brand{flex-direction:row;text-align:start}
+  body[data-tab="home"] .brand::after,body[data-tab="home"] .sugg,body[data-tab="home"] .tagl{display:none!important}
+  body[data-tab="home"] h1{font-size:1.1rem!important}
+}

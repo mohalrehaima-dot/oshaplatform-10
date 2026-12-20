@@ -1,4 +1,4 @@
-/* الدرع الذكي — طبقة البيانات والمزامنة (Supabase). لا مفاتيح سرية هنا.
+ /* الدرع الذكي — طبقة البيانات والمزامنة (Supabase). لا مفاتيح سرية هنا.
    المبدأ: الكتابة تُحفظ أولًا في طابور محلي (localStorage) ثم تُرسل؛ فلا يضيع تقدم أو نتيجة عند انقطاع الإنترنت.
    سياسة التعارض: التقدم "آخر كتابة تغلب" لكل (دورة، عنصر)؛ النتائج تُرسل مرة واحدة بمعرّف ثابت فلا تتكرر ولا تُستبدل. */
 (function (root) {
@@ -118,7 +118,7 @@
       if (!prof || !prof.institution_id) return Promise.resolve({ queued: false, synced: false, error: "no_institution" });
       var score = Number(r.score), max = Number(r.max);
       if (!(score >= 0) || !(max > 0) || score > max) return Promise.resolve({ queued: false, synced: false, error: "invalid_score" });
-      var id = env.uuid();
+      var id = r.id || env.uuid();
       var payload = { id: id, institution_id: prof.institution_id, course_id: r.courseId || null, learner_user_id: u, assessment_name: String(r.name || "اختبار").slice(0, 200), score: score, max_score: max, details: r.details || {}, taken_at: new Date(env.now()).toISOString() };
       return queueAndFlush({ id: id, type: "result", uid: u, payload: payload, ts: env.now() });
     }
@@ -235,7 +235,11 @@
     });
     root.OSHData = data;
     // تستدعيها شاشات الاختبارات عند الإنهاء؛ لا تفعل شيئًا إن لم يكن المستخدم مسجّلًا في معهد
-    root.oshCloudResult = function (name, score, max) { try { data.saveResult({ name: name, score: score, max: max, details: { source: "app" } }).catch(function () {}); } catch (e) {} };
+    root.oshCloudResult = function (name, score, max) {
+      var id = root.crypto && root.crypto.randomUUID ? root.crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var q = Math.random() * 16 | 0; return (c === "x" ? q : (q & 3 | 8)).toString(16); });
+      try { data.saveResult({ id: id, name: name, score: score, max: max, details: { source: "app" } }).catch(function () {}); } catch (e) {}
+      return id; // يستعمله زر الشهادة لربطها بهذه النتيجة تحديدًا
+    };
     var lastUid = null;
     root.OSHCloud.subscribe(function (s) {
       var u = s.session && s.session.user ? s.session.user.id : null;

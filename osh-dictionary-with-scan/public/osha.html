@@ -4,21 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>دورة الصحة والسلامة المهنية بمعايير أوشا OSHA | منصة الدرع الذكي - معهد أكاديمية الزرقاء العالي للتدريب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --navy: #0a2540;
+      --navy-dark: #07192f;
+      --sky: #0284c7;
+      --sky-light: #e0f2fe;
+      --amber: #f59e0b;
+      --emerald: #059669;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Tajawal', system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
       line-height: 1.7;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
     /* Header */
     header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: #fff;
+      border-bottom: 1px solid var(--slate-200);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -26,82 +41,50 @@
     }
     .header-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
       min-height: 88px;
-      padding: 12px 0;
-    }
-    .brands {
-      display: flex;
+      gap: 16px;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
+      padding: 10px 0;
     }
-    .brand-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-item img {
-      height: 54px;
-      width: auto;
-      object-fit: contain;
-    }
-    .brand-title {
-      font-weight: 900;
-      font-size: 17px;
-      color: #0a2540;
-      display: block;
-      line-height: 1.2;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: #0284c7;
-      font-weight: 700;
-    }
-    .partner-divider {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 11px;
-      color: #64748b;
-      font-weight: 700;
-      padding: 0 4px;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #475569;
-    }
-    .nav-links a:hover { color: #0284c7; }
+    .logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo-brand { display: flex; align-items: center; gap: 10px; }
+    .logo-brand img { height: 56px; width: auto; object-fit: contain; }
+    .brand-title { font-weight: 900; font-size: 1.1rem; color: var(--navy); display: block; line-height: 1.2; }
+    .brand-sub { font-size: 0.75rem; color: var(--sky); font-weight: 700; }
+    .partner-divider { display: flex; flex-direction: column; align-items: center; font-size: 0.65rem; color: var(--slate-500); font-weight: 700; }
+    .partner-divider span.line { width: 1px; height: 24px; background: var(--slate-200); margin-top: 2px; }
+    .zarqaa-logo img { height: 48px; width: auto; object-fit: contain; }
+    nav { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 700; color: var(--slate-700); }
+    nav a:hover { color: var(--sky); }
     .btn-primary {
-      background: linear-gradient(135deg, #0a2540, #0284c7);
+      background: linear-gradient(135deg, var(--navy), var(--sky));
       color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 11px 22px;
+      padding: 10px 22px;
       border-radius: 12px;
-      display: inline-block;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       border: none;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2,132,199,0.2);
       transition: opacity 0.2s;
     }
     .btn-primary:hover { opacity: 0.92; }
 
     /* Breadcrumb */
     .breadcrumb {
-      background: #f1f5f9;
-      border-bottom: 1px solid #e2e8f0;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
       padding: 12px 0;
-      font-size: 12px;
-      color: #64748b;
+      font-size: 0.8rem;
+      color: var(--slate-500);
     }
-    .breadcrumb span.current { color: #0a2540; font-weight: 700; }
+    .breadcrumb strong { color: var(--navy); }
 
     /* Main Grid */
     .main-grid {
@@ -111,250 +94,253 @@
       padding: 32px 0;
       align-items: start;
     }
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
 
-    /* Cards */
+    /* Cards & Hero */
     .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
       margin-bottom: 24px;
     }
-    .card-body { padding: 28px; }
-
-    /* Hero Banner */
     .hero-banner {
-      background: linear-gradient(135deg, #07192f 0%, #0d3b66 55%, #0284c7 100%);
-      color: #ffffff;
-      padding: 36px 28px;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, #0d3b66 55%, var(--sky) 100%);
+      color: #fff;
+      padding: 36px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      align-items: center;
+      gap: 24px;
     }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .badge-gold {
-      background: rgba(251, 191, 36, 0.2);
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.2);
       border: 1px solid rgba(252, 211, 77, 0.45);
       color: #fde68a;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 12px;
-      border-radius: 999px;
+      border-radius: 99px;
     }
     .badge-sky {
       background: rgba(56, 189, 248, 0.2);
       border: 1px solid rgba(125, 211, 252, 0.45);
       color: #e0f2fe;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 12px;
-      border-radius: 999px;
+      border-radius: 99px;
     }
-    .hero-banner h1 {
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-    .hero-banner p { font-size: 14px; color: #e0f2fe; }
+    .hero-banner h1 { font-size: 1.75rem; font-weight: 900; line-height: 1.35; margin-bottom: 8px; }
+    .hero-banner p { font-size: 0.92rem; color: #e0f2fe; }
     .hero-logo-box {
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 16px;
-      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 14px;
+      border-radius: 18px;
+      flex-shrink: 0;
     }
-    .hero-logo-box img { width: 76px; height: 76px; object-fit: contain; display: block; }
+    .hero-logo-box img { width: 84px; height: 84px; object-fit: contain; display: block; }
+    @media (max-width: 640px) {
+      .hero-banner { flex-direction: column; text-align: center; padding: 24px; }
+    }
 
-    /* Quick Info Strip */
-    .quick-strip {
+    .quick-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
       text-align: center;
     }
-    .quick-item {
-      padding: 16px 10px;
-      border-left: 1px solid #e2e8f0;
+    .stat-item { padding: 16px 10px; border-left: 1px solid var(--slate-200); }
+    .stat-item:last-child { border-left: none; }
+    .stat-label { display: block; font-size: 0.75rem; color: var(--slate-500); }
+    .stat-val { display: block; font-size: 0.88rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    @media (max-width: 640px) {
+      .quick-stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-bottom: 1px solid var(--slate-200); }
     }
-    .quick-item:last-child { border-left: none; }
-    .quick-label { display: block; font-size: 12px; color: #64748b; }
-    .quick-val { display: block; font-weight: 800; font-size: 14px; color: #0a2540; margin-top: 4px; }
 
-    /* Headings */
-    h2.sec-title {
-      font-size: 20px;
-      font-weight: 900;
-      color: #0a2540;
+    .section-pad { padding: 28px; }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 16px;
     }
-    .bar-gold { width: 6px; height: 24px; background: #f59e0b; border-radius: 4px; display: inline-block; }
-    .bar-sky { width: 6px; height: 24px; background: #0284c7; border-radius: 4px; display: inline-block; }
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--amber);
+      display: inline-block;
+    }
+    .section-title.blue-bar::before { background: var(--sky); }
 
-    /* Goals & Curriculum */
     .goals-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
+      list-style: none;
     }
-    .goal-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+    @media (max-width: 640px) { .goals-grid { grid-template-columns: 1fr; } }
+    .goal-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
       padding: 14px;
-      font-size: 14px;
+      font-size: 0.88rem;
       display: flex;
       gap: 10px;
+      align-items: flex-start;
     }
-    .check-mark { color: #f59e0b; font-weight: 900; }
-    .module-row {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+    .goal-item span.check { color: var(--amber); font-weight: 900; }
+
+    .syllabus-list { display: flex; flex-direction: column; gap: 10px; }
+    .syllabus-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 14px;
+      font-size: 0.9rem;
     }
-    .mod-num {
+    .num-badge {
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: #e0f2fe;
-      color: #0a2540;
+      background: var(--sky-light);
+      color: var(--navy);
       font-weight: 800;
-      font-size: 12px;
+      font-size: 0.78rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    /* Two col cards */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .two-col-info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .two-col-info { grid-template-columns: 1fr; } }
     .cert-box {
-      background: linear-gradient(135deg, #f0f9ff, #fffbeb);
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
       border: 1px solid #bae6fd;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 24px;
     }
 
-    /* Booking Box */
+    /* Sidebar Booking Box */
     .booking-card {
-      background: #ffffff;
-      border: 2px solid #0284c7;
-      border-radius: 18px;
+      background: #fff;
+      border: 2px solid var(--sky);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.12);
+      box-shadow: 0 10px 25px rgba(2,132,199,0.1);
       position: sticky;
       top: 104px;
     }
     .price-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #f1f5f9;
+      align-items: center;
+      border-bottom: 1px solid var(--slate-200);
       padding-bottom: 16px;
       margin-bottom: 18px;
     }
-    .price-num { font-size: 32px; font-weight: 900; color: #0a2540; }
+    .price-num { font-size: 2rem; font-weight: 900; color: var(--navy); }
     .status-pill {
       background: #ecfdf5;
-      color: #047857;
+      color: var(--emerald);
       border: 1px solid #a7f3d0;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 4px 12px;
-      border-radius: 999px;
+      border-radius: 99px;
     }
     .form-group { margin-bottom: 16px; }
-    .form-label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin-bottom: 6px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--slate-700); margin-bottom: 8px; }
     .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mode-option { cursor: pointer; }
-    .mode-option input { display: none; }
-    .mode-box {
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
+    .mode-option {
+      border: 2px solid var(--slate-200);
+      border-radius: 14px;
       padding: 12px 8px;
       text-align: center;
+      cursor: pointer;
       transition: all 0.2s;
     }
-    .mode-option input:checked + .mode-box {
-      border-color: #0284c7;
+    .mode-option.active {
+      border-color: var(--sky);
       background: #f0f9ff;
-      color: #0a2540;
+      color: var(--navy);
     }
-    select, input[type="text"], input[type="number"] {
+    .mode-option strong { display: block; font-size: 0.88rem; }
+    .mode-option span { font-size: 0.78rem; color: var(--sky); font-weight: 700; }
+
+    select, input[type="number"], input[type="text"] {
       width: 100%;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
       font-family: inherit;
+      font-size: 0.88rem;
       background: #fff;
+      color: var(--slate-900);
     }
-    .installments {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+    select:focus, input:focus { outline: none; border-color: var(--sky); }
+
+    .installments-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
       padding: 12px;
       margin-bottom: 16px;
-      font-size: 12px;
+      font-size: 0.78rem;
     }
-    .badge-tabby { background: #3bffc0; color: #0f172a; font-weight: 900; padding: 2px 8px; border-radius: 6px; }
-    .badge-tamara { background: #ffb3c7; color: #0f172a; font-weight: 900; padding: 2px 8px; border-radius: 6px; }
-    .btn-wa {
-      width: 100%;
-      background: #059669;
+    .pay-badges { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .tabby { background: #3bffc0; color: #000; font-weight: 900; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; }
+    .tamara { background: #ffb3c7; color: #000; font-weight: 900; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; }
+
+    .btn-whatsapp {
+      background: var(--emerald);
       color: #fff;
-      font-weight: 800;
-      font-size: 14px;
+      width: 100%;
       padding: 14px;
-      border-radius: 12px;
-      display: block;
-      text-align: center;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 10px;
       transition: background 0.2s;
     }
-    .btn-wa:hover { background: #047857; }
-    .btn-trainer {
+    .btn-whatsapp:hover { background: #047857; }
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-700);
       width: 100%;
-      background: #0a2540;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
-      display: block;
-      text-align: center;
-      margin-bottom: 10px;
-      transition: opacity 0.2s;
-    }
-    .btn-trainer:hover { opacity: 0.92; }
-    .btn-print {
-      width: 100%;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
       font-weight: 700;
-      font-size: 13px;
-      padding: 10px;
-      border-radius: 12px;
+      font-size: 0.84rem;
+      border: 1px solid var(--slate-200);
       cursor: pointer;
-      font-family: inherit;
     }
+    .btn-secondary:hover { background: var(--slate-200); }
 
     /* Footer */
     footer {
-      background: #07192f;
+      background: var(--navy-dark);
       color: #cbd5e1;
       margin-top: 48px;
       padding-top: 44px;
@@ -366,44 +352,40 @@
       padding-bottom: 32px;
       border-bottom: 1px solid #1e293b;
     }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
     .footer-logos {
       background: #fff;
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 14px;
     }
-    .footer-logos img { height: 42px; width: auto; }
-    .footer h4 { color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 12px; }
-    .footer ul { list-style: none; font-size: 13px; color: #94a3b8; }
-    .footer ul li { margin-bottom: 8px; }
+    .footer-logos img { height: 40px; width: auto; }
+    footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 12px; }
+    footer ul { list-style: none; font-size: 0.82rem; color: #94a3b8; }
+    footer ul li { margin-bottom: 8px; }
     .copyright {
       text-align: center;
-      padding: 18px 0;
-      font-size: 12px;
+      padding: 18px 20px;
+      font-size: 0.8rem;
       color: #94a3b8;
     }
-
-    @media (max-width: 900px) {
+    @media print {
+      header, .breadcrumb, footer, .btn-whatsapp, .btn-secondary { display: none !important; }
       .main-grid { grid-template-columns: 1fr; }
-      .booking-card { position: static; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .quick-strip { grid-template-columns: repeat(2, 1fr); }
-      .goals-grid, .two-col { grid-template-columns: 1fr; }
+      .booking-card { position: static; border: 1px solid #000; box-shadow: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- الشريط العلوي -->
   <header>
     <div class="container header-inner">
-      <div class="brands">
-        <a href="index.html" class="brand-item">
+      <div class="logos">
+        <a href="index.html" class="logo-brand">
           <img src="logo.webp" alt="الدرع الذكي Smart Shield" />
           <div>
             <span class="brand-title">الدرع الذكي</span>
@@ -413,14 +395,15 @@
 
         <div class="partner-divider">
           <span>بالشراكة مع</span>
+          <span class="line"></span>
         </div>
 
-        <div class="brand-item">
+        <div class="zarqaa-logo">
           <img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء العالي للتدريب" />
         </div>
       </div>
 
-      <nav class="nav-links">
+      <nav>
         <a href="index.html">القاموس التفاعلي</a>
         <a href="#overview">نبذة عن الدورة</a>
         <a href="#curriculum">المحتوى التدريبي</a>
@@ -431,26 +414,23 @@
     </div>
   </header>
 
-  <!-- Breadcrumb -->
+  <!-- مسار التنقل -->
   <div class="breadcrumb">
     <div class="container">
-      <a href="index.html">الرئيسية (الدرع الذكي)</a> /
-      <span>البرامج التدريبية المعتمدة</span> /
-      <span class="current">دورة الصحة والسلامة المهنية بمعايير أوشا OSHA</span>
+      <a href="index.html">الرئيسية (الدرع الذكي)</a> / البرامج التدريبية المعتمدة / <strong>دورة الصحة والسلامة المهنية بمعايير أوشا OSHA</strong>
     </div>
   </div>
 
-  <!-- Main Content -->
+  <!-- المحتوى الرئيسي -->
   <main class="container main-grid">
 
-    <!-- Right Column -->
+    <!-- العمود الأيمن: تفاصيل الدورة -->
     <div>
-      <!-- Hero Card -->
       <div class="card">
         <div class="hero-banner">
-          <div style="flex:1; min-width:250px;">
+          <div>
             <div class="badges">
-              <span class="badge-gold">معتمد من المؤسسة العامة للتدريب التقني والمهني TVTC</span>
+              <span class="badge-amber">معتمد من المؤسسة العامة للتدريب التقني والمهني TVTC</span>
               <span class="badge-sky">معايير OSHA الأمريكية</span>
             </div>
             <h1>دورة الصحة والسلامة المهنية بمعايير أوشا (OSHA)</h1>
@@ -461,169 +441,155 @@
           </div>
         </div>
 
-        <div class="quick-strip">
-          <div class="quick-item">
-            <span class="quick-label">مدة الدورة</span>
-            <span class="quick-val">5 أيام (6م - 10م)</span>
+        <div class="quick-stats">
+          <div class="stat-item">
+            <span class="stat-label">مدة الدورة</span>
+            <span class="stat-val">5 أيام (6م - 10م)</span>
           </div>
-          <div class="quick-item">
-            <span class="quick-label">الساعات التدريبية</span>
-            <span class="quick-val">20 ساعة تدريبية</span>
+          <div class="stat-item">
+            <span class="stat-label">الساعات التدريبية</span>
+            <span class="stat-val">20 ساعة تدريبية</span>
           </div>
-          <div class="quick-item">
-            <span class="quick-label">تاريخ الانعقاد القادم</span>
-            <span class="quick-val">03 / 01 / 2027</span>
+          <div class="stat-item">
+            <span class="stat-label">تاريخ الانعقاد القادم</span>
+            <span class="stat-val">03 / 01 / 2027</span>
           </div>
-          <div class="quick-item">
-            <span class="quick-label">طريقة الحضور</span>
-            <span class="quick-val" style="color:#0284c7;">حضوري أو عن بُعد</span>
+          <div class="stat-item">
+            <span class="stat-label">طريقة الحضور</span>
+            <span class="stat-val" style="color: var(--sky);">حضوري أو عن بُعد</span>
           </div>
         </div>
       </div>
 
-      <!-- Overview -->
-      <section id="overview" class="card">
-        <div class="card-body">
-          <h2 class="sec-title"><span class="bar-gold"></span> نبذة مختصرة عن الدورة</h2>
-          <p style="font-size:15px; color:#475569;">
-            تُعد دورة الصحة والسلامة المهنية بمعايير <strong>OSHA</strong> من البرامج التأسيسية المتخصصة التي تهدف إلى رفع كفاءة العاملين والمشرفين في تطبيق اشتراطات السلامة والصحة المهنية وفق المعايير الدولية. يزود البرنامج المتدربين بالمعرفة العملية لتحديد المخاطر في بيئات العمل الصناعية والإنشائية والإدارية وتقليل الحوادث والإصابات المهنية.
-          </p>
+      <!-- نبذة عن الدورة -->
+      <section id="overview" class="card section-pad">
+        <h2 class="section-title">نبذة مختصرة عن الدورة</h2>
+        <p style="color: var(--slate-700); font-size: 0.94rem;">
+          تُعد دورة الصحة والسلامة المهنية بمعايير <strong>OSHA</strong> من البرامج التأسيسية المتخصصة التي تهدف إلى رفع كفاءة العاملين والمشرفين في تطبيق اشتراطات السلامة والصحة المهنية وفق المعايير الدولية. يزود البرنامج المتدربين بالمعرفة العملية لتحديد المخاطر في بيئات العمل الصناعية والإنشائية والإدارية وتقليل الحوادث والإصابات المهنية.
+        </p>
+      </section>
+
+      <!-- أهداف الدورة والمحتوى التدريبي -->
+      <section id="curriculum" class="card section-pad">
+        <h2 class="section-title blue-bar">أهداف الدورة</h2>
+        <ul class="goals-grid" style="margin-bottom: 28px;">
+          <li class="goal-item"><span class="check">✓</span><span>فهم المفاهيم الأساسية والتشريعات المحلية والدولية للصحة والسلامة المهنية.</span></li>
+          <li class="goal-item"><span class="check">✓</span><span>التعرف على معايير إدارة السلامة والصحة المهنية الأمريكية (OSHA) وتطبيقاتها.</span></li>
+          <li class="goal-item"><span class="check">✓</span><span>إتقان منهجيات تقييم المخاطر وتحليل بيئة العمل قبل وقوع الحوادث.</span></li>
+          <li class="goal-item"><span class="check">✓</span><span>بناء خطط الاستجابة للطوارئ وتعزيز ثقافة الوقاية داخل المنشآت.</span></li>
+        </ul>
+
+        <h2 class="section-title">المحتوى التدريبي</h2>
+        <div class="syllabus-list">
+          <div class="syllabus-item"><span class="num-badge">01</span><span>مقدمة في الصحة والسلامة المهنية وأهمية المعايير القياسية في سوق العمل.</span></div>
+          <div class="syllabus-item"><span class="num-badge">02</span><span>استعراض معايير OSHA والمبادئ التوجيهية للصناعات العامة والإنشاءات.</span></div>
+          <div class="syllabus-item"><span class="num-badge">03</span><span>آليات تقييم المخاطر، التحكم الهندسي، وإجراءات التشغيل القياسية (SOPs).</span></div>
+          <div class="syllabus-item"><span class="num-badge">04</span><span>التعامل مع المواد الخطرة، معدات الوقاية الشخصية (PPE)، والاستجابة للطوارئ.</span></div>
+          <div class="syllabus-item"><span class="num-badge">05</span><span>التوثيق، كتابة تقارير الحوادث، وتحليل دراسات الحالة الواقعية.</span></div>
         </div>
       </section>
 
-      <!-- Goals & Curriculum -->
-      <section id="curriculum" class="card">
-        <div class="card-body">
-          <h2 class="sec-title"><span class="bar-sky"></span> أهداف الدورة</h2>
-          <div class="goals-grid">
-            <div class="goal-box"><span class="check-mark">✓</span><span>فهم المفاهيم الأساسية والتشريعات المحلية والدولية للصحة والسلامة المهنية.</span></div>
-            <div class="goal-box"><span class="check-mark">✓</span><span>التعرف على معايير إدارة السلامة والصحة المهنية الأمريكية (OSHA) وتطبيقاتها.</span></div>
-            <div class="goal-box"><span class="check-mark">✓</span><span>إتقان منهجيات تقييم المخاطر وتحليل بيئة العمل قبل وقوع الحوادث.</span></div>
-            <div class="goal-box"><span class="check-mark">✓</span><span>بناء خطط الاستجابة للطوارئ وتعزيز ثقافة الوقاية داخل المنشآت.</span></div>
-          </div>
+      <!-- الفئة المستهدفة والاعتماد -->
+      <div class="two-col-info">
+        <section class="card section-pad" style="margin-bottom: 0;">
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 12px;">الفئة المستهدفة</h3>
+          <ul style="padding-right: 18px; font-size: 0.88rem; color: var(--slate-700); line-height: 2;">
+            <li>مسؤولو ومفتشو السلامة والصحة المهنية</li>
+            <li>المشرفون ومديرو المشاريع والمواقع</li>
+            <li>العاملون في القطاعات الصناعية والهندسية</li>
+            <li>طلاب وخريجو الكليات التقنية والهندسية</li>
+          </ul>
+        </section>
 
-          <h2 class="sec-title"><span class="bar-gold"></span> المحتوى التدريبي</h2>
-          <div class="module-row"><span class="mod-num">01</span><span>مقدمة في الصحة والسلامة المهنية وأهمية المعايير القياسية في سوق العمل.</span></div>
-          <div class="module-row"><span class="mod-num">02</span><span>استعراض معايير OSHA والمبادئ التوجيهية للصناعات العامة والإنشاءات.</span></div>
-          <div class="module-row"><span class="mod-num">03</span><span>آليات تقييم المخاطر، التحكم الهندسي، وإجراءات التشغيل القياسية (SOPs).</span></div>
-          <div class="module-row"><span class="mod-num">04</span><span>التعامل مع المواد الخطرة، معدات الوقاية الشخصية (PPE)، والاستجابة للطوارئ.</span></div>
-          <div class="module-row"><span class="mod-num">05</span><span>التوثيق، كتابة تقارير الحوادث، وتحليل دراسات الحالة الواقعية.</span></div>
-        </div>
-      </section>
-
-      <!-- Target Audience & Certification -->
-      <section class="two-col">
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-body">
-            <h3 style="font-size:18px; font-weight:800; color:#0a2540; margin-bottom:12px;">الفئة المستهدفة</h3>
-            <ul style="font-size:14px; color:#475569; padding-right:18px; line-height:2;">
-              <li>مسؤولو ومفتشو السلامة والصحة المهنية</li>
-              <li>المشرفون ومديرو المشاريع والمواقع</li>
-              <li>العاملون في القطاعات الصناعية والهندسية</li>
-              <li>طلاب وخريجو الكليات التقنية والهندسية</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="cert-box">
-          <span style="background:#0a2540; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">اعتماد رسمي وموثق</span>
-          <h3 style="font-size:18px; font-weight:800; color:#0a2540; margin:10px 0 8px;">شهادة معتمدة من TVTC</h3>
-          <p style="font-size:13px; color:#334155; margin-bottom:12px;">
+        <section class="cert-box">
+          <span style="background: var(--navy); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; display: inline-block; margin-bottom: 10px;">اعتماد رسمي وموثق</span>
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 8px;">شهادة معتمدة من TVTC</h3>
+          <p style="font-size: 0.85rem; color: var(--slate-700); margin-bottom: 12px;">
             يحصل المتدرب عند إتمام الدورة على شهادة معتمدة من <strong>المؤسسة العامة للتدريب التقني والمهني</strong> وقابلة للتحقق والطباعة مباشرة عبر <strong>منصة منار</strong>.
           </p>
-          <span style="font-size:13px; font-weight:800; color:#0284c7;">قابلة للتحقق عبر منصة منار ✓</span>
-        </div>
-      </section>
+          <span style="font-size: 0.8rem; font-weight: 800; color: var(--sky);">قابلة للتحقق عبر منصة منار ✓</span>
+        </section>
+      </div>
     </div>
 
-    <!-- Left Column: Booking Box -->
+    <!-- العمود الأيسر: صندوق الحجز والتسجيل -->
     <aside id="booking-box" class="booking-card">
       <div class="price-header">
         <div>
-          <span style="font-size:12px; color:#64748b; display:block;">رسوم الاستثمار في الدورة</span>
+          <span style="font-size: 0.75rem; color: var(--slate-500); display: block;">رسوم الاستثمار في الدورة</span>
           <div>
             <span id="total-price" class="price-num">277</span>
-            <span style="font-size:14px; font-weight:700; color:#475569;">ريال سعودي</span>
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700);">ريال سعودي</span>
           </div>
         </div>
         <span class="status-pill">متاح للتسجيل</span>
       </div>
 
-      <!-- Mode Selection -->
       <div class="form-group">
         <label class="form-label">اختر طريقة الحضور:</label>
         <div class="mode-grid">
-          <label class="mode-option">
-            <input type="radio" name="attendance" value="277" checked onchange="updateBooking()" />
-            <div class="mode-box">
-              <strong style="display:block; font-size:13px;">أونلاين (عن بُعد)</strong>
-              <span style="font-size:12px; color:#0284c7; font-weight:800;">277 ر.س</span>
-            </div>
-          </label>
-          <label class="mode-option">
-            <input type="radio" name="attendance" value="499" onchange="updateBooking()" />
-            <div class="mode-box">
-              <strong style="display:block; font-size:13px;">حضوري (بالفرع)</strong>
-              <span style="font-size:12px; color:#0284c7; font-weight:800;">499 ر.س</span>
-            </div>
-          </label>
+          <div id="opt-online" class="mode-option active" onclick="selectMode('online', 277)">
+            <strong>أونلاين (عن بُعد)</strong>
+            <span>277 ر.س</span>
+          </div>
+          <div id="opt-onsite" class="mode-option" onclick="selectMode('onsite', 499)">
+            <strong>حضوري (بالفرع)</strong>
+            <span>499 ر.س</span>
+          </div>
         </div>
       </div>
 
-      <!-- Branch / Trainer Selection -->
       <div class="form-group">
-        <label class="form-label" for="branch-select">اختر جهة التسجيل والاستفسار:</label>
-        <select id="branch-select" onchange="updateBooking()">
-          <option value="966542225236" data-label="المدرب يعقوب الحربي (00966542225236)" selected>المدرب يعقوب الحربي — 00966542225236</option>
+        <label class="form-label" for="contact-select">اختر جهة التسجيل والاستفسار:</label>
+        <select id="contact-select" onchange="updateBookingLink()">
+          <option value="966542225236" data-label="المدرب يعقوب الحربي (00966542225236)">المدرب يعقوب الحربي — 00966542225236</option>
           <option value="966540835109" data-label="فرع الرياض (0540835109)">فرع الرياض — 0540835109</option>
           <option value="966542225236" data-label="فرع الخبر (0542225236)">فرع الخبر — 0542225236</option>
+          <option value="966540835109" data-label="المتوكل (0540835109)">المتوكل — 0540835109</option>
         </select>
       </div>
 
-      <!-- Date & Trainees -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
         <div>
           <label class="form-label">تاريخ البدء:</label>
-          <input type="text" value="03/01/2027" readonly style="background:#f8fafc; font-weight:700;" />
+          <input type="text" value="03/01/2027" readonly style="background: var(--slate-50); font-weight: 700;" />
         </div>
         <div>
           <label class="form-label" for="trainees-count">عدد المتدربين:</label>
-          <input type="number" id="trainees-count" min="1" value="1" onchange="updateBooking()" onkeyup="updateBooking()" />
+          <input id="trainees-count" type="number" min="1" value="1" oninput="updateBookingLink()" />
         </div>
       </div>
 
-      <!-- Installments -->
-      <div class="installments">
-        <div style="font-weight:800; color:#1e293b; margin-bottom:6px;">قسطها على 4 دفعات بدون فوائد:</div>
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <span class="badge-tabby">tabby</span>
-          <span class="badge-tamara">tamara</span>
-          <span style="color:#64748b;">+ مدى، Visa، أو التقسيط المباشر</span>
+      <div class="installments-box">
+        <strong style="color: var(--slate-900);">قسطها على 4 دفعات بدون فوائد:</strong>
+        <div class="pay-badges">
+          <span class="tabby">tabby</span>
+          <span class="tamara">tamara</span>
+          <span style="color: var(--slate-500); font-size: 0.72rem;">+ مدى، Visa، أو التقسيط المباشر</span>
         </div>
       </div>
 
-      <!-- Action Buttons -->
-      <a id="wa-btn" href="https://wa.me/966542225236?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A3%D9%88%D8%B4%D8%A7%20OSHA" target="_blank" class="btn-wa">
-        التسجيل عبر المدرب يعقوب الحربي (00966542225236)
+      <a id="wa-btn" href="https://wa.me/966542225236" target="_blank" class="btn-whatsapp">
+        التسجيل عبر واتساب (<span id="wa-phone-text" dir="ltr">00966542225236</span>)
       </a>
 
-      <button type="button" onclick="window.print()" class="btn-print">
+      <button type="button" onclick="window.print()" class="btn-secondary">
         طباعة / حفظ عرض السعر PDF
       </button>
     </aside>
 
   </main>
 
-  <!-- Footer -->
-  <footer id="branches" class="footer">
+  <!-- التذييل -->
+  <footer id="branches">
     <div class="container footer-grid">
       <div>
         <div class="footer-logos">
           <img src="logo.webp" alt="الدرع الذكي" />
-          <span style="width:1px; height:28px; background:#cbd5e1;"></span>
+          <span style="width: 1px; height: 28px; background: var(--slate-200);"></span>
           <img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء العالي للتدريب" />
         </div>
-        <p style="font-size:13px; color:#94a3b8; line-height:1.8;">
+        <p style="font-size: 0.82rem; color: #94a3b8; line-height: 1.8;">
           شراكة تدريبية تجمع بين التقنيات الذكية لـ <strong>منصة الدرع الذكي</strong> والخبرة العريقة لـ <strong>معهد أكاديمية الزرقاء العالي للتدريب</strong> والمعتمد من المؤسسة العامة للتدريب التقني والمهني (TVTC).
         </p>
       </div>
@@ -631,17 +597,18 @@
       <div>
         <h4>فروع المعهد والتسجيل</h4>
         <ul>
-          <li>• <strong style="color:#fbbf24;">المدرب يعقوب الحربي (للتسجيل):</strong> <a href="https://wa.me/966542225236" target="_blank" style="color:#fff; font-weight:700;" dir="ltr">00966542225236</a></li>
-          <li>• <strong style="color:#fff;">فرع الرياض:</strong> <a href="tel:0540835109" style="color:#cbd5e1;" dir="ltr">0540835109</a></li>
-          <li>• <strong style="color:#fff;">فرع الخبر:</strong> <a href="tel:0542225236" style="color:#cbd5e1;" dir="ltr">0542225236</a></li>
+          <li>• <strong style="color: #fbbf24;">التسجيل المباشر (المدرب يعقوب الحربي):</strong> <a href="tel:00966542225236" style="color: #fff; font-weight: 700;" dir="ltr">00966542225236</a></li>
+          <li>• <strong style="color: #fff;">فرع الرياض:</strong> <a href="tel:0540835109" style="color: #fff; font-weight: 700;" dir="ltr">0540835109</a></li>
+          <li>• <strong style="color: #fff;">فرع الخبر:</strong> <a href="tel:0542225236" style="color: #fff; font-weight: 700;" dir="ltr">0542225236</a></li>
+          <li>• <strong style="color: #fbbf24;">المتوكل (للتسجيل والاستفسار):</strong> <a href="tel:0540835109" style="color: #fff; font-weight: 700;" dir="ltr">0540835109</a></li>
         </ul>
       </div>
 
       <div>
         <h4>التواصل والاعتمادات</h4>
         <ul>
-          <li>البريد الإلكتروني: <a href="mailto:mohalrehaima2@gmail.com" style="color:#38bdf8;">mohalrehaima2@gmail.com</a></li>
-          <li style="color:#34d399; font-weight:700;">✓ جميع الشهادات معتمدة وموثقة عبر منصة منار</li>
+          <li>البريد الإلكتروني: <a href="mailto:mohalrehaima2@gmail.com" style="color: #38bdf8;">mohalrehaima2@gmail.com</a></li>
+          <li style="color: #34d399; font-weight: 700;">✓ جميع الشهادات معتمدة وموثقة عبر منصة منار</li>
         </ul>
       </div>
     </div>
@@ -652,31 +619,40 @@
   </footer>
 
   <script>
-    function updateBooking() {
-      const modeEl = document.querySelector('input[name="attendance"]:checked');
-      const unitPrice = modeEl ? parseInt(modeEl.value, 10) : 277;
-      const modeText = unitPrice === 277 ? "أونلاين (عن بُعد)" : "حضوري (بالفرع)";
+    let currentUnitPrice = 277;
+    let currentModeText = "أونلاين (عن بُعد)";
 
-      const countEl = document.getElementById('trainees-count');
-      let count = parseInt(countEl.value, 10);
-      if (isNaN(count) || count < 1) count = 1;
-
-      const total = unitPrice * count;
-      document.getElementById('total-price').textContent = total.toLocaleString('en-US');
-
-      const branchSelect = document.getElementById('branch-select');
-      const phone = branchSelect.value;
-      const selectedOption = branchSelect.options[branchSelect.selectedIndex];
-      const label = selectedOption.getAttribute('data-label');
-
-      const waBtn = document.getElementById('wa-btn');
-      waBtn.textContent = "التسجيل عبر " + label;
-
-      const msg = `السلام عليكم، أرغب في التسجيل في دورة أوشا OSHA\n- الجهة/الفرع: ${label}\n- طريقة الحضور: ${modeText}\n- عدد المتدربين: ${count}\n- الإجمالي: ${total} ريال سعودي`;
-      waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    function selectMode(mode, price) {
+      currentUnitPrice = price;
+      currentModeText = mode === "online" ? "أونلاين (عن بُعد)" : "حضوري (بالفرع)";
+      document.getElementById("opt-online").classList.toggle("active", mode === "online");
+      document.getElementById("opt-onsite").classList.toggle("active", mode === "onsite");
+      updateBookingLink();
     }
 
-    updateBooking();
+    function updateBookingLink() {
+      const count = Math.max(1, parseInt(document.getElementById("trainees-count").value || "1", 10));
+      const total = currentUnitPrice * count;
+      document.getElementById("total-price").textContent = total.toLocaleString("en-US");
+
+      const select = document.getElementById("contact-select");
+      const phone = select.value;
+      const selectedOption = select.options[select.selectedIndex];
+      const label = selectedOption.getAttribute("data-label");
+      const displayPhone = phone === "966540835109" ? "0540835109" : "00966542225236";
+
+      document.getElementById("wa-phone-text").textContent = displayPhone;
+
+      const msg = `السلام عليكم، أرغب في التسجيل في دورة الصحة والسلامة المهنية بمعايير أوشا (OSHA) عبر منصة الدرع الذكي:%0A` +
+                  `- جهة التسجيل: ${encodeURIComponent(label)}%0A` +
+                  `- طريقة الحضور: ${encodeURIComponent(currentModeText)}%0A` +
+                  `- عدد المتدربين: ${count}%0A` +
+                  `- الإجمالي: ${total} ريال سعودي`;
+
+      document.getElementById("wa-btn").href = `https://wa.me/${phone}?text=${msg}`;
+    }
+
+    updateBookingLink();
   </script>
 </body>
 </html>

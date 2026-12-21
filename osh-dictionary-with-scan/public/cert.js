@@ -183,6 +183,10 @@
       var x = r.data && r.data[0]; if (!x) throw { message: "x" }; return x;
     });
   }
+  /* حد تنزيل الشهادة التجريبية: PDF والصورة يُحسبان معًا على هذا الجهاز */
+  var TRIAL_MAX = 3, TRIAL_KEY = "osh_trial_cert_dl", trialMem = 0;
+  function trialUsed() { var n = 0; try { n = parseInt(localStorage.getItem(TRIAL_KEY), 10) || 0; } catch (e) {} return Math.max(n, trialMem); }
+  function trialTake() { var n = trialUsed(); if (n >= TRIAL_MAX) return false; trialMem = n + 1; try { localStorage.setItem(TRIAL_KEY, String(trialMem)); } catch (e) {} return true; }
   var ISSUED = {}, AUTO = {};
   function signedIn() { return !!(window.OSHCloud && OSHCloud.client() && OSHCloud.getState().session); }
   function isTrial(d) { return d.title === CERT.trialTitle && d.score * 100 / d.max >= CERT.passPct && !signedIn(); }
@@ -215,7 +219,15 @@
         var b = document.createElement("div"); b.style.margin = "10px 0";
         b.innerHTML = '<button id="cert-p" style="padding:12px 18px;border-radius:10px;border:0;background:#B8893B;color:#fff;font-weight:700">تنزيل PDF</button> <button id="cert-d" style="padding:12px 18px;border-radius:10px;border:0;background:#0E8FB5;color:#fff;font-weight:700">تنزيل صورة</button>';
         out.appendChild(b);
-        b.querySelector("#cert-d").onclick = function () { dl(cv, o); }; b.querySelector("#cert-p").onclick = function () { pdf(cv, o); };
+        var bd = b.querySelector("#cert-d"), bp = b.querySelector("#cert-p"), left = document.createElement("p");
+        function refresh() {
+          var r = Math.max(0, TRIAL_MAX - trialUsed());
+          left.textContent = r ? "المتبقي من نسخ التجربة: " + ar(r) + " من " + ar(TRIAL_MAX) : "استنفدت نسخ التجربة الثلاث. للشهادة المعتمدة سجّل من «حسابي» وأعد الاختبار.";
+          bd.disabled = bp.disabled = !r; bd.style.opacity = bp.style.opacity = r ? "1" : ".45";
+        }
+        function save(fn) { if (o.trial && !trialTake()) return refresh(); fn(cv, o); if (o.trial) refresh(); }
+        bd.onclick = function () { save(dl); }; bp.onclick = function () { save(pdf); };
+        if (o.trial) { cv.oncontextmenu = function (e) { e.preventDefault(); }; b.appendChild(left); refresh(); }
       });
     }
     ov.querySelector("#cert-x").onclick = function () { ov.remove(); };

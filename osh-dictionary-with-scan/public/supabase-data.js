@@ -146,7 +146,7 @@
     }
 
     /* ───── نتيجة موثّقة: الخادم يحتسب الدرجة من مفاتيح لا يراها العميل (يلزم اتصال) ───── */
-    var GRADED_ERR = { assessment_not_configured: "هذا الاختبار غير مفعّل للاعتماد بعد.", not_enrolled: "أنت غير مسجّل في هذه الدورة.", no_institution: "لا يوجد معهد مرتبط بحسابك.", not_authenticated: "سجّل الدخول أولًا.", invalid_answers: "صيغة الإجابات غير صالحة.", attempt_limit: "استنفدت محاولاتك اليوم لهذا الاختبار (3 محاولات). حاول مجددًا بعد 24 ساعة." };
+    var GRADED_ERR = { assessment_not_configured: "هذا الاختبار غير مفعّل للاعتماد بعد.", not_enrolled: "أنت غير مسجّل في هذه الدورة.", no_institution: "لا يوجد معهد مرتبط بحسابك.", not_authenticated: "سجّل الدخول أولًا.", invalid_answers: "صيغة الإجابات غير صالحة." };
     function submitGraded(assessmentKey, name, courseId, answers) {
       if (!uid()) return Promise.reject(new Error("سجّل الدخول أولًا."));
       if (!env.isOnline()) return Promise.reject(new Error("الاعتماد يتطلب اتصالًا بالإنترنت."));

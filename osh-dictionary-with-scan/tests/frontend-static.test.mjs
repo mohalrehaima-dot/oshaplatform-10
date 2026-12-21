@@ -66,6 +66,12 @@ test("الاختبارات تحفظ نتائجها سحابيًا عبر دال�
   assert.equal((h.match(/window\.oshCloudResult&&oshCloudResult\(/g) || []).length, 4);
 });
 
+test("مواقف الموقع تحفظ نتيجتها وتعرض زر الشهادة عبر نظام الشهادات الحالي", () => {
+  const h = read("index.html");
+  assert.match(h, /z\._rid=window\.oshCloudResult&&oshCloudResult\("مواقف الموقع",z\.s,z\.l\.length\)/);
+  assert.match(h, /OSHCert\.btn\("مواقف الموقع",z\.s,z\.l\.length,z\._rid\)/);
+});
+
 test("صفحات الثقة موجودة، مخزّنة دون اتصال، ومرتبطة من التطبيق وبوابة المعاهد", () => {
   const sw = read("sw.js");
   for (const f of ["privacy.html", "terms.html", "security.html"]) {

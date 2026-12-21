@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v53-brand-tagline";
+var VERSION = "osh-dict-sample-v49-materials";
 var ASSETS = [
   "./",
   "index.html",
@@ -15,9 +15,6 @@ var ASSETS = [
   "report.js",
   "report.css",
   "mobile-fix.css",
-  "home-v51.css",
-  "osh-home-hero.webp",
-  "osh-home-hero-v52.webp",
   "hub.js",
   "cert.js",
   "director-signature.png",

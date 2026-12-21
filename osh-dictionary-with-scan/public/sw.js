@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v46-triallimit";
+var VERSION = "osh-dict-sample-v47-materials";
 var ASSETS = [
   "./",
   "index.html",
@@ -24,6 +24,7 @@ var ASSETS = [
   "supabase-cloud.js",
   "supabase-data.js",
   "supabase-account.js",
+  "materials.js",
   "vendor/supabase-js-2.119.0.umd.js",
   "fonts/tajawal-arabic-400-normal.woff2",
   "fonts/tajawal-arabic-500-normal.woff2",

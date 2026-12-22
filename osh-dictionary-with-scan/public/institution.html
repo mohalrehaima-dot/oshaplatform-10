@@ -120,21 +120,15 @@ async function checkAdminAndLoadRegistrations() {
 
   var res = await sb.auth.getSession();
   var session = res && res.data ? res.data.session : null;
-  if (!session || !session.user) {
-    section.style.display = "none";
-    return;
-  }
 
-  var profRes = await sb.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
-  var profile = profRes ? profRes.data : null;
-
-  if (profile && (profile.role === "institution_admin" || profile.role === "admin")) {
+  if (session && session.user && session.user.email === "mohalrehaima2@gmail.com") {
     section.style.display = "block";
     loadCourseRegistrations();
   } else {
     section.style.display = "none";
   }
 }
+
 
 async function loadCourseRegistrations() {
   var tbody = document.getElementById("registrations-tbody");

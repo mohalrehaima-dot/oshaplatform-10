@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v55-no-en-in-zarqaa";
+var VERSION = "osh-dict-sample-v56-clean-zarqaa";
 var ASSETS = [
   "./",
   "index.html",

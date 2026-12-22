@@ -52,12 +52,10 @@
     if (z && z.ex === EX) { var qs = el.querySelectorAll("p"); for (var i = 0; i < qs.length; i++) if (qs[i].style && qs[i].style.fontSize) { qs[i].setAttribute("dir", "ltr"); qs[i].style.textAlign = "left"; } el.querySelectorAll("button.opt").forEach(function (b) { b.setAttribute("dir", "ltr"); b.style.textAlign = "left"; }); }
   };
   var _osv = osv;
-  osv = function (el) { _osv(el); if (!os.q) el.insertAdjacentHTML("afterbegin", block()); };
+  osv = function (el) { _osv(el); if (!os.q) el.insertAdjacentHTML("beforeend", block()); };
   var _hv = homeView;
   homeView = function () {
-    var h = _hv(), k = ['<div class="tiles">'];
-    for (var i = 0; i < k.length; i++) if (h.indexOf(k[i]) >= 0) return h.replace(k[i], banner() + k[i]);
-    return h + banner();
+    return _hv() + banner() + poshaBanner() + pxhome();
   };
 
   document.addEventListener("click", function (e) {

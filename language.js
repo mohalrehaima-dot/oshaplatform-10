@@ -21,15 +21,9 @@
   style.textContent = ".lgb{flex:none;width:46px;height:46px;border-radius:50%;background:#0B2E7A;color:#FFC21A;font-weight:800;display:flex;align-items:center;justify-content:center}.lgn{font-size:.85rem;color:var(--mut,#566A8F);line-height:1.7}.lgc{text-align:center;padding:6px 0 10px;font-weight:700}.lgl{font-size:2.4rem;font-weight:800;color:#1257D6;line-height:1.2}";
   document.head.appendChild(style);
 
-  function best() { return (typeof OSB !== "undefined" && OSB["x" + EX] != null) ? " · أفضل نتيجة " + OSB["x" + EX] + "%" : ""; }
   function banner() {
     return '<button class="pshb" data-lang="1"><span class="lgb">EN</span><span><b>اللغة الإنجليزية: اختبار تحديد المستوى</b><small>20 سؤالًا · اعرف مستواك من A1 إلى C1</small></span></button>';
   }
-  function block() {
-    return '<div class="count">اللغة الإنجليزية</div><button class="more" style="width:100%" data-ox="' + EX + '">اختبار تحديد المستوى · 20 سؤالًا' + best() + '</button>' +
-      '<div class="note">اختبار تقريبي في القواعد والمفردات من أسئلة أصلية. لا يقيس الاستماع ولا المحادثة، وليس شهادة رسمية.</div>';
-  }
-
   function result(el, z) {
     var N = z.l.length, b = band(z.s), h;
     if (!z._cl) { z._cl = 1; z._rid = window.oshCloudResult && oshCloudResult(PXN[EX], z.s, N); }
@@ -51,8 +45,6 @@
     _osxv(el, z);
     if (z && z.ex === EX) { var qs = el.querySelectorAll("p"); for (var i = 0; i < qs.length; i++) if (qs[i].style && qs[i].style.fontSize) { qs[i].setAttribute("dir", "ltr"); qs[i].style.textAlign = "left"; } el.querySelectorAll("button.opt").forEach(function (b) { b.setAttribute("dir", "ltr"); b.style.textAlign = "left"; }); }
   };
-  var _osv = osv;
-  osv = function (el) { _osv(el); if (!os.q) el.insertAdjacentHTML("beforeend", block()); };
   var _hv = homeView;
   homeView = function () {
     return _hv() + banner() + poshaBanner() + pxhome();

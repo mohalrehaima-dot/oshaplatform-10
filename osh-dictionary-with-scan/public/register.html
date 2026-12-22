@@ -19,4 +19,5 @@ saved=(await fetch(cfg.url+"/rest/v1/course_registrations",{method:"POST",signal
 if(!saved)console.warn("registration not saved");
 btn.disabled=false;btn.textContent="إرسال الطلب عبر واتساب";
 location.href="https://wa.me/966540835109?text="+encodeURIComponent("طلب تسجيل\nالاسم: "+v.full_name+"\nالجوال: "+v.phone+"\nالمدينة: "+v.city+"\nالدورة: "+v.course+(saved?"":"\n(لم يُحفظ في قاعدة البيانات)"))};
+document.getElementById("f").elements.p.addEventListener("input",function(){this.value=this.value.replace(/[٠-٩۰-۹]/g,function(c){return c.charCodeAt(0)&15})});
 </script></body></html>

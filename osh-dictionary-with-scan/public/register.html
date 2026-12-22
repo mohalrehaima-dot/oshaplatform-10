@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التسجيل في الدورات | الدرع الذكي</title>
+<style>body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:#eaf1ff;color:#0A2A6B;padding:16px}main{max-width:480px;margin:auto;background:#fff;border-radius:20px;padding:20px}h1{font-size:1.3rem;margin:8px 0}label{display:block;font-weight:700;margin-top:12px}input,select,button{box-sizing:border-box;width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #c5d3ee;margin-top:4px}button{background:#FF9A1F;color:#2B1500;border:0;font-weight:800;margin-top:18px}small{display:block;color:#566A8F;margin-top:10px;line-height:1.7}img{height:48px}</style></head><body><main>
+<a href="index.html">→ الرئيسية</a><br><img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء"><h1>نموذج التسجيل</h1>
+<form id="f">
+<label>الاسم الكامل<input name="n" required autocomplete="name"></label>
+<label>رقم الجوال<input name="p" type="tel" required pattern="[0-9+ ]{9,15}" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"></label>
+<label>المدينة<input name="c"></label>
+<label>الدورة<select name="k"><option>تنمية مهارات العاملين في الصحة والسلامة المهنية (277 ريال)</option></select></label>
+<button>إرسال الطلب عبر واتساب</button>
+</form>
+<a class="cr-cons" style="display:block;text-align:center;margin-top:12px;font-weight:700;color:#136b3a" href="https://wa.me/966542225236" target="_blank" rel="noopener">استشر المدرب يعقوب الحربي عبر واتساب</a>
+<small>سيفتح واتساب برسالة فيها بياناتك، فاضغط «إرسال» لإتمام الطلب. التسجيل غير مؤكد حتى يصلك التأكيد والسداد. <a href="privacy.html">سياسة الخصوصية</a></small>
+</main><script>
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var d=this.elements;
+location.href="https://wa.me/966540835109?text="+encodeURIComponent("طلب تسجيل\nالاسم: "+d.n.value+"\nالجوال: "+d.p.value+"\nالمدينة: "+d.c.value+"\nالدورة: "+d.k.value)};
+</script></body></html>

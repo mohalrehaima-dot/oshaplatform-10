@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v60-consultant";
+var VERSION = "osh-dict-sample-v61-save-registrations";
 var ASSETS = [
   "./",
   "index.html",

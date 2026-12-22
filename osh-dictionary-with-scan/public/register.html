@@ -9,8 +9,14 @@
 <button>إرسال الطلب عبر واتساب</button>
 </form>
 <a class="cr-cons" style="display:block;text-align:center;margin-top:12px;font-weight:700;color:#136b3a" href="https://wa.me/966542225236" target="_blank" rel="noopener">استشر المدرب يعقوب الحربي عبر واتساب</a>
-<small>سيفتح واتساب برسالة فيها بياناتك، فاضغط «إرسال» لإتمام الطلب. التسجيل غير مؤكد حتى يصلك التأكيد والسداد. <a href="privacy.html">سياسة الخصوصية</a></small>
-</main><script>
-document.getElementById("f").onsubmit=function(e){e.preventDefault();var d=this.elements;
-location.href="https://wa.me/966540835109?text="+encodeURIComponent("طلب تسجيل\nالاسم: "+d.n.value+"\nالجوال: "+d.p.value+"\nالمدينة: "+d.c.value+"\nالدورة: "+d.k.value)};
+<small>سيفتح واتساب برسالة فيها بياناتك، فاضغط «إرسال» لإتمام الطلب. التسجيل غير مؤكد حتى يصلك التأكيد والسداد. تُحفظ بياناتك لمتابعة طلبك. <a href="privacy.html">سياسة الخصوصية</a></small>
+</main><script src="supabase-config.js"></script><script>
+document.getElementById("f").onsubmit=async function(e){e.preventDefault();
+var d=this.elements,btn=this.querySelector("button"),v={full_name:d.n.value.trim(),phone:d.p.value.trim(),city:d.c.value.trim(),course:d.k.value},saved=false;
+btn.disabled=true;btn.textContent="جارٍ الإرسال…";
+try{var cfg=window.OSH_SUPABASE_CONFIG,ac=new AbortController();setTimeout(function(){ac.abort()},5000);
+saved=(await fetch(cfg.url+"/rest/v1/course_registrations",{method:"POST",signal:ac.signal,headers:{apikey:cfg.publishableKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(v)})).ok}catch(x){}
+if(!saved)console.warn("registration not saved");
+btn.disabled=false;btn.textContent="إرسال الطلب عبر واتساب";
+location.href="https://wa.me/966540835109?text="+encodeURIComponent("طلب تسجيل\nالاسم: "+v.full_name+"\nالجوال: "+v.phone+"\nالمدينة: "+v.city+"\nالدورة: "+v.course+(saved?"":"\n(لم يُحفظ في قاعدة البيانات)"))};
 </script></body></html>

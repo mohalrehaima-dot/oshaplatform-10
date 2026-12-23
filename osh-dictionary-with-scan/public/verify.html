@@ -3,10 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>التحقق من الشهادة — الدرع الذكي</title>
 <style>
-@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-500-normal.woff2) format("woff2");font-weight:500}
-@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-700-normal.woff2) format("woff2");font-weight:700}
 :root{--navy:#0B1F3A;--gold:#B8893B;--cyan:#0E8FB5;--ok:#1b7f4b;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh}
 header{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px;border-bottom:4px solid var(--gold)}
 header img{height:54px;max-width:150px;object-fit:contain}header img.brandmark{height:58px;max-width:58px}header img.platformmark{height:64px;max-width:64px}header b{font-size:1.15rem;text-align:center}
 main{max-width:640px;margin:22px auto;padding:0 16px}
@@ -21,7 +19,8 @@ header{gap:10px;padding:10px 12px;flex-wrap:nowrap}
 header img{flex:none;height:38px;width:auto;max-width:28vw;object-fit:contain}
 header b{min-width:0;font-size:.98rem;text-align:center;line-height:1.4}
 main{margin:14px auto}
-</style></head><body>
+</style><link rel="stylesheet" href="fonts.css">
+</head><body>
 <header><img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء العالي للتدريب"><b>التحقق من شهادات الدرع الذكي</b><img class="brandmark" src="shield.webp" alt="شعار الدرع الذكي"><img class="platformmark" src="logo.webp" alt="هوية منصة الدرع الذكي"></header>
 <main><div class="box">
 <label for="s">الرقم التسلسلي للشهادة</label>
@@ -60,4 +59,4 @@ main{margin:14px auto}
   try{if(window.supabase&&cfg.url)cl=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:false}})}catch(e){}
   var q=new URLSearchParams(location.search).get("s");if(q){inp.value=q;check()}
 })();
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

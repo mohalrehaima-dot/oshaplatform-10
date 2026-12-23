@@ -40,14 +40,14 @@
 
 /* ================= قالب الطباعة (PDF) ================= */
 @media print{
-@page srp{size:A4;margin:9mm 12mm 14mm;@bottom-center{content:"الدرع الذكي · تقرير سري للإدارة · صفحة " counter(page) " من " counter(pages);font:500 8.5pt Tajawal,system-ui,sans-serif;color:#5b6b82}}
+@page srp{size:A4;margin:9mm 12mm 14mm;@bottom-center{content:"الدرع الذكي · تقرير سري للإدارة · صفحة " counter(page) " من " counter(pages);font:500 8.5pt "IBM Plex Sans Arabic",system-ui,sans-serif;color:#5b6b82}}
 html.printing #prt .sr{page:srp;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#10223f;font-size:10pt;line-height:1.55}
 html.printing #prt .sr *{box-sizing:border-box}
 html.printing #prt .sr-hd{border-radius:5mm;background:linear-gradient(160deg,#0A2A6B,#04163F 80%);color:#fff;padding:6mm 7mm;display:flex;align-items:center;gap:6mm;overflow:hidden;page-break-inside:avoid}
 html.printing #prt .sr-lg{width:26mm;height:26mm;border-radius:5mm;border:1.2px solid rgba(255,255,255,.35);display:block;flex:none}
 html.printing #prt .sr-ttl{flex:1;min-width:0}
 html.printing #prt .sr-ttl h1{margin:0;font-size:20pt;font-weight:800;line-height:1.25;color:#fff}
-html.printing #prt .sr-ttl .en{direction:ltr;text-align:right;font:600 9.5pt Tajawal,sans-serif;color:#BFD4FF}
+html.printing #prt .sr-ttl .en{direction:ltr;text-align:right;font:600 9.5pt "IBM Plex Sans Arabic",sans-serif;color:#BFD4FF}
 html.printing #prt .sr-ttl .tg{display:inline-block;margin-top:1.5mm;font-size:8.5pt;font-weight:700;color:#FFC21A;border:1px solid rgba(255,194,26,.6);background:rgba(255,194,26,.1);padding:.3mm 3mm;border-radius:99px}
 html.printing #prt .sr-inst{flex:none;width:30mm;text-align:center;font-size:8pt;line-height:1.35;color:#fff}
 html.printing #prt .sr-inst img{display:block;width:26mm;height:26mm;object-fit:contain;margin:0 auto 1mm;background:#fff;border-radius:4mm;padding:1.2mm}
@@ -58,7 +58,7 @@ html.printing #prt .sr-meta small{display:block;color:#5b6b82;font-size:7.3pt}
 html.printing #prt .sr-meta b{font-size:9pt}
 html.printing #prt .sr h2{font-size:12pt;font-weight:800;margin:3.6mm 0 2mm;color:#0A2A6B;display:flex;align-items:center;gap:2.4mm;page-break-after:avoid}
 html.printing #prt .sr h2::before{content:"";width:1.8mm;height:5mm;border-radius:2px;background:linear-gradient(180deg,#FFC21A,#FF9A1F)}
-html.printing #prt .sr h2 .en{margin-inline-start:auto;font:600 8pt Tajawal,sans-serif;color:#5b6b82;direction:ltr}
+html.printing #prt .sr h2 .en{margin-inline-start:auto;font:600 8pt "IBM Plex Sans Arabic",sans-serif;color:#5b6b82;direction:ltr}
 html.printing #prt .sr-kp{display:flex;align-items:center;gap:5mm;page-break-inside:avoid}
 html.printing #prt .sr-ring{flex:none;width:30mm;height:30mm;border-radius:50%;display:grid;place-items:center;position:relative}
 html.printing #prt .sr-ring::before{content:"";position:absolute;inset:3.4mm;border-radius:50%;background:#fff}
@@ -87,7 +87,7 @@ html.printing #prt .sr tbody tr:nth-child(even) td{background:#f8fbff}
 html.printing #prt .sr tr{page-break-inside:avoid}
 html.printing #prt .sr .sev{display:inline-block;color:#fff;font-weight:700;font-size:7.8pt;padding:.3mm 2.4mm;border-radius:99px;white-space:nowrap}
 html.printing #prt .sr .sev.c{background:#D6313A}html.printing #prt .sr .sev.h{background:#F08A12}html.printing #prt .sr .sev.m{background:#2F7BFF}html.printing #prt .sr .sev.l{background:#14A8C4}
-html.printing #prt .sr .tm{display:block;direction:ltr;text-align:right;font:600 7.8pt Tajawal,sans-serif;color:#1E6BFF}
+html.printing #prt .sr .tm{display:block;direction:ltr;text-align:right;font:600 7.8pt "IBM Plex Sans Arabic",sans-serif;color:#1E6BFF}
 html.printing #prt .sr .nt{display:block;font-size:7.8pt;color:#5b6b82;margin-top:.8mm}
 html.printing #prt .sr .num{font-weight:800;color:#0A2A6B;text-align:center}
 html.printing #prt .sr .none{text-align:center;color:#0b6b4b;padding:4mm}

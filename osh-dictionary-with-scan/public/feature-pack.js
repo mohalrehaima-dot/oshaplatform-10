@@ -194,7 +194,7 @@
     var done = !!(a.quiz && a.check && a.review);
     return card(
       "تحدي السلامة اليومي",
-      "<p>ثلاث خطوات قصيرة مرتبطة بالأنشطة داخل التطبيق. كل خطوة تمنح 10 نقاط.</p>" +
+      "<p>ثلاث خطوات قصيرة مرتبطة بالأنشطة داخل المنصة. كل خطوة تمنح 10 نقاط.</p>" +
         '<div class="sf-task"><span>الإجابة عن سؤال في الاختبارات</span><b>' +
         (a.quiz ? "✓ مكتمل" : "10 نقاط") +
         '</b><button type="button" class="chip" data-sf-go="os">اذهب للاختبارات</button></div>' +
@@ -216,7 +216,7 @@
           ? '<button type="button" class="more" data-sf-claim="1">استلام مكافأة إكمال التحدي (+20)</button>'
           : done
           ? '<b class="sf-success">اكتمل تحدي اليوم. أحسنت!</b>'
-          : '<small class="sf-muted">تُحتسب الخطوات عند تنفيذ النشاط الفعلي داخل التطبيق.</small>')
+          : '<small class="sf-muted">تُحتسب الخطوات عند تنفيذ النشاط الفعلي داخل المنصة.</small>')
     );
   }
 

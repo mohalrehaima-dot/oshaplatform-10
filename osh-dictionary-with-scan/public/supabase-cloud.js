@@ -33,7 +33,7 @@
       setStatus("connected", "الاتصال السحابي يعمل.");
       return true;
     }).catch(function (e) {
-      setStatus("offline", "تعذر الاتصال حاليًا. سيظل التطبيق المحلي متاحًا.");
+      setStatus("offline", "تعذر الاتصال حاليًا. ستظل النسخة المحلية متاحة.");
       return false;
     });
   }
@@ -69,7 +69,7 @@
     function open() {
       if (document.getElementById("osh-cloud-backdrop")) return;
       var back = document.createElement("div"); back.id = "osh-cloud-backdrop";
-      back.innerHTML = '<section id="osh-cloud-panel" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="osh-cloud-title"><button id="osh-cloud-close" class="secondary" type="button">إغلاق</button><h2 id="osh-cloud-title">الحساب السحابي — الدرع الذكي</h2><p id="osh-cloud-state">' + esc(state.message) + '</p><div id="osh-cloud-account"></div><div id="osh-cloud-extra"></div><div id="osh-cloud-form"><label for="osh-cloud-name">الاسم (عند إنشاء حساب جديد)</label><input id="osh-cloud-name" type="text" autocomplete="name" maxlength="120"><label for="osh-cloud-email">البريد الإلكتروني</label><input id="osh-cloud-email" type="email" autocomplete="email" placeholder="name@example.com"><label for="osh-cloud-password">كلمة المرور</label><input id="osh-cloud-password" type="password" autocomplete="current-password" minlength="8" placeholder="8 أحرف على الأقل"><div class="osh-actions"><button class="primary" id="osh-cloud-login" type="button">تسجيل الدخول</button><button class="secondary" id="osh-cloud-signup" type="button">إنشاء حساب</button></div></div><div id="osh-cloud-msg">يعمل التطبيق محليًا دون إنترنت. تسجيل الدخول والمزامنة السحابية يحتاجان اتصالًا بالإنترنت وإنشاء جداول قاعدة البيانات.</div></section>';
+      back.innerHTML = '<section id="osh-cloud-panel" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="osh-cloud-title"><button id="osh-cloud-close" class="secondary" type="button">إغلاق</button><h2 id="osh-cloud-title">الحساب السحابي — الدرع الذكي</h2><p id="osh-cloud-state">' + esc(state.message) + '</p><div id="osh-cloud-account"></div><div id="osh-cloud-extra"></div><div id="osh-cloud-form"><label for="osh-cloud-name">الاسم (عند إنشاء حساب جديد)</label><input id="osh-cloud-name" type="text" autocomplete="name" maxlength="120"><label for="osh-cloud-email">البريد الإلكتروني</label><input id="osh-cloud-email" type="email" autocomplete="email" placeholder="name@example.com"><label for="osh-cloud-password">كلمة المرور</label><input id="osh-cloud-password" type="password" autocomplete="current-password" minlength="8" placeholder="8 أحرف على الأقل"><div class="osh-actions"><button class="primary" id="osh-cloud-login" type="button">تسجيل الدخول</button><button class="secondary" id="osh-cloud-signup" type="button">إنشاء حساب</button></div></div><div id="osh-cloud-msg">تعمل المنصة محليًا دون إنترنت. تسجيل الدخول والمزامنة السحابية يحتاجان اتصالًا بالإنترنت وإنشاء جداول قاعدة البيانات.</div></section>';
       document.body.appendChild(back);
       function close() { back.remove(); }
       back.addEventListener("click", function (e) { if (e.target === back) close(); });
@@ -110,7 +110,7 @@
   try {
     state.client = window.supabase.createClient(cfg.url, cfg.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     state.client.auth.onAuthStateChange(function (_event, session) { state.session = session; emit(); });
-    refreshSession().then(function () { return ping(); }).catch(function () { setStatus("offline", "تعذر استعادة جلسة الحساب. سيظل التطبيق المحلي متاحًا."); });
+    refreshSession().then(function () { return ping(); }).catch(function () { setStatus("offline", "تعذر استعادة جلسة الحساب. ستظل النسخة المحلية متاحة."); });
     window.OSHCloud = { client: client, subscribe: subscribe, refreshSession: refreshSession, ping: ping, signIn: signIn, signUp: signUp, signOut: signOut, getState: function () { return state; } };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
   } catch (e) { setStatus("warning", "تعذر تهيئة الاتصال السحابي."); }

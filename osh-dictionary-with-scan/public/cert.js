@@ -16,8 +16,8 @@
   function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   var GOLD2 = "#C99A2E", GOLDL = "#F3D98B", INK = "#0B2A5B";
   function gold(c, x0, y0, x1, y1) { var g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, GOLD2); g.addColorStop(.5, GOLDL); g.addColorStop(1, "#B8862B"); return g; }
-  function txt(c, t, x, y, size, color, w) { c.font = (w || 500) + " " + size + "px Tajawal, Arial, sans-serif"; c.fillStyle = color; c.fillText(t, x, y); }
-  function fit(c, t, x, y, size, color, w, max) { while (size > 26) { c.font = (w || 500) + " " + size + "px Tajawal, Arial, sans-serif"; if (c.measureText(t).width <= max) break; size -= 3; } txt(c, t, x, y, size, color, w); }
+  function txt(c, t, x, y, size, color, w) { c.font = (w || 500) + " " + size + "px 'IBM Plex Sans Arabic', Arial, sans-serif"; c.fillStyle = color; c.fillText(t, x, y); }
+  function fit(c, t, x, y, size, color, w, max) { while (size > 26) { c.font = (w || 500) + " " + size + "px 'IBM Plex Sans Arabic', Arial, sans-serif"; if (c.measureText(t).width <= max) break; size -= 3; } txt(c, t, x, y, size, color, w); }
   function octa(c, inset, cut) {
     c.beginPath(); c.moveTo(inset + cut, inset); c.lineTo(W - inset - cut, inset); c.lineTo(W - inset, inset + cut); c.lineTo(W - inset, H - inset - cut);
     c.lineTo(W - inset - cut, H - inset); c.lineTo(inset + cut, H - inset); c.lineTo(inset, H - inset - cut); c.lineTo(inset, inset + cut); c.closePath();
@@ -81,7 +81,7 @@
   }
   function latin(n) { return String(n); }
   function draw(o) {
-    return Promise.all([img("zarqaa-logo.webp"), img("shield.webp"), img(CERT.signatureImg), document.fonts ? Promise.all(["500", "700", "800"].map(function (w) { return document.fonts.load(w + " 40px Tajawal"); })) : 0]).then(function (r) {
+    return Promise.all([img("zarqaa-logo.webp"), img("shield.webp"), img(CERT.signatureImg), document.fonts ? Promise.all(["500", "700", "800"].map(function (w) { return document.fonts.load(w + " 40px 'IBM Plex Sans Arabic'"); })) : 0]).then(function (r) {
       var zq = r[0], sh = r[1], sg = r[2];
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
       c.direction = "rtl"; c.textAlign = "center"; c.textBaseline = "alphabetic";
@@ -194,7 +194,7 @@
   function open(d) {
     if (document.getElementById("cert-ov")) return;
     var ov = document.createElement("div"); ov.id = "cert-ov";
-    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(5,12,25,.92);overflow:auto;padding:16px;direction:rtl;font-family:Tajawal,sans-serif;color:#fff";
+    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(5,12,25,.92);overflow:auto;padding:16px;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;color:#fff";
     var saved = ""; try { saved = (window.PF && PF.p && PF.p.n) || localStorage.getItem("osh_cert_name") || ""; } catch (e) {}
     ov.innerHTML = '<div style="max-width:900px;margin:0 auto"><h3 style="margin:0 0 4px">🎉 مبارك! اجتزت الاختبار</h3><p style="margin:0 0 8px;color:#f3d98b">' + String(d.title || "").replace(/</g, "&lt;") + ' — ' + ar(Math.round(d.score * 100 / d.max)) + '٪</p>'
       + '<label style="display:block;margin:6px 0">اكتب اسمك الكامل كما تريده في الشهادة، وراجعه جيدًا قبل التأكيد (لا يمكن تغييره بعد الإصدار)</label>'

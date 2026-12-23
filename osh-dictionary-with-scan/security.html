@@ -8,12 +8,10 @@
 <title>كيف نحمي بياناتك | الدرع الذكي</title>
 <link rel="manifest" href="manifest.json">
 <style>
-@font-face{font-family:Tajawal;src:url('fonts/tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400}
-@font-face{font-family:Tajawal;src:url('fonts/tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700}
 :root{--bg:#EEF7FB;--card:#fff;--ink:#0E2A4A;--mut:#566A8F;--line:#CFE6EE;--blue:#1769E0}
 @media(prefers-color-scheme:dark){:root{--bg:#04163F;--card:#0A2A6B;--ink:#EAF3FF;--mut:#A9C2E8;--line:#1F3F86;--blue:#7DB4FF}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Arial,sans-serif;line-height:1.9}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Arial,sans-serif;line-height:1.9}
 header{background:var(--card);border-bottom:3px solid var(--blue);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header a{color:var(--blue);text-decoration:none;font-weight:700}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
@@ -27,6 +25,7 @@ p,li{margin:6px 0}ul{padding-inline-start:22px}
 nav.legal{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;font-size:14px}
 nav.legal a{color:var(--blue)}
 </style>
+<link rel="stylesheet" href="fonts.css">
 </head>
 <body>
 <header>

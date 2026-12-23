@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الامتثال للسلامة المهنية</title><link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--app-font);background:#f4f7fb;color:#17243a;line-height:1.8}main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.4rem;color:#0b2a6b;margin:8px 0}.c{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #0b2a6b14}
+input,select,button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #c9d4e8;background:#fff;color:#17243a}select,.c input{width:100%}
+button{background:#0b2a6b;color:#fff;font-weight:700}#score{font-size:2.4rem;font-weight:700}progress{width:100%;height:14px}li{margin:10px 0}.hi{color:#b42318;font-weight:700}
+@media print{button,#qs{display:none}}</style></head><body><main>
+<h1>لوحة الامتثال للسلامة المهنية</h1><p>أجب عن البنود لتحصل على نسبة الامتثال وخطة الإجراءات التصحيحية. فحص ذاتي استرشادي، وليس تفتيشًا رسميًا ولا شهادة اعتماد.</p>
+<div class="c"><input id="site" placeholder="اسم المنشأة أو الموقع"></div>
+<div class="c"><div id="score">—</div><progress id="bar" max="100" value="0"></progress><div id="count"></div></div>
+<div id="qs"></div><div class="c"><h2>خطة الإجراءات</h2><ol id="plan"></ol></div>
+<button onclick="print()">طباعة التقرير</button> <button id="reset">فحص جديد</button></main>
+<script>
+var Q=[["مخارج الطوارئ واضحة وغير مسدودة",1],["طفايات الحريق متوفرة ومفحوصة",1],["التمديدات واللوحات الكهربائية سليمة ومغلقة",1],["العمل على المرتفعات محمي من السقوط",1],["معدات الوقاية الشخصية متوفرة ومستخدمة",1],["المواد الكيميائية معنونة ولها نشرات سلامة",1],["أجزاء الآلات المتحركة مزودة بحواجز",1],["صندوق الإسعافات مجهز ويوجد مسعف مدرب",0],["العاملون مدربون على السلامة",0],["خطة الإخلاء معلنة ومجرّبة",0],["الحوادث والحوادث الوشيكة تُسجَّل وتُتابع",0],["الممرات نظيفة ومرتبة",0]];
+var K="osh-compliance",d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function $(i){return document.getElementById(i)}
+function el(t,x,p){var e=document.createElement(t);if(x)e.textContent=x;p.appendChild(e);return e}
+function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+function calc(){var got=0,all=0,n=0,bad=[];Q.forEach(function(q,i){var v=d["a"+i];if(!v)return;n++;if(v==="na")return;var w=q[1]?2:1;all+=w;got+=w*(v==="yes"?1:v==="part"?.5:0);if(v!=="yes")bad.push({i:i,c:q[1],r:(v==="no"?2:1)*w})});
+var p=all?Math.round(got/all*100):0;$("score").textContent=all?p+"%":"—";$("bar").value=p;$("count").textContent="أجبت عن "+n+" من "+Q.length+(n<Q.length?" (النسبة أولية)":"");
+var ol=$("plan");ol.textContent="";bad.sort(function(a,b){return b.r-a.r}).forEach(function(b){var li=el("li","",ol);el("div",(b.c?"أولوية عالية: ":"")+Q[b.i][0],li).className=b.c?"hi":"";var f=el("input","",li);f.placeholder="الإجراء والمسؤول والموعد";f.value=d["n"+b.i]||"";f.oninput=function(){d["n"+b.i]=f.value;save()}});
+if(!bad.length)el("li",n?"لا توجد إجراءات على البنود المجابة.":"ابدأ بالإجابة عن البنود.",ol)}
+Q.forEach(function(q,i){var c=el("div","",$("qs"));c.className="c";el("div",q[0],c);var s=el("select","",c);s.setAttribute("aria-label",q[0]);[["","اختر"],["yes","مطبق"],["part","مطبق جزئيًا"],["no","غير مطبق"],["na","لا ينطبق"]].forEach(function(o){el("option",o[1],s).value=o[0]});s.value=d["a"+i]||"";s.onchange=function(){d["a"+i]=s.value;save();calc()}});
+$("site").value=d.site||"";$("site").oninput=function(){d.site=this.value;save()};
+var armed;$("reset").onclick=function(){if(!armed){armed=1;this.textContent="اضغط مرة أخرى للمسح";return}d={};save();location.reload()};calc();
+</script><script src="nav.js"></script></body></html>

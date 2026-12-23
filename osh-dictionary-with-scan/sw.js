@@ -1,6 +1,7 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v73-rights";
+var VERSION = "osh-dict-sample-v75-advisor";
 var ASSETS = [
+  "yaqoub.jpg",
   "nav.js",
   "about.html",
   "./",

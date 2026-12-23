@@ -1,6 +1,8 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v71-manassa";
+var VERSION = "osh-dict-sample-v73-rights";
 var ASSETS = [
+  "nav.js",
+  "about.html",
   "./",
   "index.html",
   "register.html",

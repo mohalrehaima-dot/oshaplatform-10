@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-v79-flat";
+var VERSION = "osh-dict-v80-qr";
 var ASSETS = [
   "yaqoub.jpg",
   "nav.js",
@@ -7,6 +7,7 @@ var ASSETS = [
   "./",
   "index.html",
   "compliance.html",
+  "report-check.html",
   "fonts.css",
   "ibm-plex-sans-arabic-arabic-400-normal.woff2",
   "ibm-plex-sans-arabic-arabic-500-normal.woff2",

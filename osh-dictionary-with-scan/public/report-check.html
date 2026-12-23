@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق من تقرير الامتثال</title><link rel="stylesheet" href="fonts.css"><style>body{font-family:var(--app-font);background:#f4f7fb;color:#17243a;margin:0;line-height:1.9}main{max-width:520px;margin:auto;padding:20px}</style></head><body><main><h1>التحقق من تقرير الامتثال</h1><p id="out" aria-live="polite">جارٍ التحقق…</p></main>
+<script src="vendor/supabase-js-2.119.0.umd.js"></script><script src="supabase-config.js"></script><script>
+(function(){var out=document.getElementById("out"),c=window.OSH_SUPABASE_CONFIG||{},code=new URLSearchParams(location.search).get("c")||"";
+function fail(){out.textContent="تعذر التحقق الآن. تأكد من الاتصال وحاول لاحقًا."}
+if(!code){out.textContent="امسح رمز QR المطبوع على التقرير.";return}
+try{supabase.createClient(c.url,c.publishableKey,{auth:{persistSession:false}}).rpc("verify_compliance_report",{p_code:code}).then(function(r){if(r.error)return fail();var d=r.data&&r.data[0];
+out.style.whiteSpace="pre-line";out.textContent=d?"✓ التقرير مسجل في المنصة\nالموقع: "+d.site+"\nنسبة الامتثال: "+d.pct+"%\nالتاريخ: "+new Date(d.created_at).toLocaleDateString("en-GB")+"\nهذا فحص ذاتي وليس تفتيشًا رسميًا.":"لا يوجد تقرير بهذا الرمز."},fail)}catch(e){fail()}})();
+</script><script src="nav.js"></script></body></html>

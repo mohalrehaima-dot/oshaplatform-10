@@ -3,24 +3,34 @@
 h1{font-size:1.4rem;color:#0b2a6b;margin:8px 0}.c{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #0b2a6b14}
 input,select,button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #c9d4e8;background:#fff;color:#17243a}select,.c input{width:100%}
 button{background:#0b2a6b;color:#fff;font-weight:700}#score{font-size:2.4rem;font-weight:700}progress{width:100%;height:14px}li{margin:10px 0}.hi{color:#b42318;font-weight:700}
-@media print{#ask,button,#qs{display:none}}</style></head><body><main>
+@media print{#vmsg:empty,#ask,button,#qs{display:none}}</style></head><body><main>
 <h1>لوحة الامتثال للسلامة المهنية</h1><p>أجب عن البنود لتحصل على نسبة الامتثال وخطة الإجراءات التصحيحية. فحص ذاتي استرشادي، وليس تفتيشًا رسميًا ولا شهادة اعتماد.</p>
 <div class="c"><input id="site" placeholder="اسم المنشأة أو الموقع"></div>
 <div class="c"><div id="score">—</div><progress id="bar" max="100" value="0"></progress><div id="count"></div></div>
 <div id="qs"></div><div class="c"><h2>خطة الإجراءات</h2><ol id="plan"></ol></div>
 <p><a id="ask" href="https://wa.me/966542225236" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0B6B39;color:#fff;border-radius:12px;padding:12px;font-weight:700;text-decoration:none">اطلب استشارة من المستشار يعقوب الحربي</a></p>
+<div class="c"><button id="issue">إصدار رمز التحقق QR</button><div id="vmsg" aria-live="polite"></div><div id="qr" style="max-width:180px"></div></div>
 <button onclick="print()">طباعة التقرير</button> <button id="reset">فحص جديد</button></main>
+<script src="vendor/qrcode.js"></script><script src="vendor/supabase-js-2.119.0.umd.js"></script><script src="supabase-config.js"></script>
 <script>
 var Q=[["مخارج الطوارئ واضحة وغير مسدودة",1],["طفايات الحريق متوفرة ومفحوصة",1],["التمديدات واللوحات الكهربائية سليمة ومغلقة",1],["العمل على المرتفعات محمي من السقوط",1],["معدات الوقاية الشخصية متوفرة ومستخدمة",1],["المواد الكيميائية معنونة ولها نشرات سلامة",1],["أجزاء الآلات المتحركة مزودة بحواجز",1],["صندوق الإسعافات مجهز ويوجد مسعف مدرب",0],["العاملون مدربون على السلامة",0],["خطة الإخلاء معلنة ومجرّبة",0],["الحوادث والحوادث الوشيكة تُسجَّل وتُتابع",0],["الممرات نظيفة ومرتبة",0]];
 var K="osh-compliance",d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 function $(i){return document.getElementById(i)}
 function el(t,x,p){var e=document.createElement(t);if(x)e.textContent=x;p.appendChild(e);return e}
 function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
-function calc(){var got=0,all=0,n=0,bad=[];Q.forEach(function(q,i){var v=d["a"+i];if(!v)return;n++;if(v==="na")return;var w=q[1]?2:1;all+=w;got+=w*(v==="yes"?1:v==="part"?.5:0);if(v!=="yes")bad.push({i:i,c:q[1],r:(v==="no"?2:1)*w})});
+function clearQR(){$("qr").textContent="";$("vmsg").textContent=""}
+function calc(){clearQR();var got=0,all=0,n=0,bad=[];Q.forEach(function(q,i){var v=d["a"+i];if(!v)return;n++;if(v==="na")return;var w=q[1]?2:1;all+=w;got+=w*(v==="yes"?1:v==="part"?.5:0);if(v!=="yes")bad.push({i:i,c:q[1],r:(v==="no"?2:1)*w})});
 var p=all?Math.round(got/all*100):0;$("score").textContent=all?p+"%":"—";$("bar").value=p;$("count").textContent="أجبت عن "+n+" من "+Q.length+(n<Q.length?" (النسبة أولية)":"");
 $("ask").href="https://wa.me/966542225236?text="+encodeURIComponent("السلام عليكم، أرغب في استشارة سلامة مهنية"+(all?"، نسبة الامتثال في الفحص الذاتي "+p+"%":""));var ol=$("plan");ol.textContent="";bad.sort(function(a,b){return b.r-a.r}).forEach(function(b){var li=el("li","",ol);el("div",(b.c?"أولوية عالية: ":"")+Q[b.i][0],li).className=b.c?"hi":"";var f=el("input","",li);f.placeholder="الإجراء والمسؤول والموعد";f.value=d["n"+b.i]||"";f.oninput=function(){d["n"+b.i]=f.value;save()}});
 if(!bad.length)el("li",n?"لا توجد إجراءات على البنود المجابة.":"ابدأ بالإجابة عن البنود.",ol)}
 Q.forEach(function(q,i){var c=el("div","",$("qs"));c.className="c";el("div",q[0],c);var s=el("select","",c);s.setAttribute("aria-label",q[0]);[["","اختر"],["yes","مطبق"],["part","مطبق جزئيًا"],["no","غير مطبق"],["na","لا ينطبق"]].forEach(function(o){el("option",o[1],s).value=o[0]});s.value=d["a"+i]||"";s.onchange=function(){d["a"+i]=s.value;save();calc()}});
-$("site").value=d.site||"";$("site").oninput=function(){d.site=this.value;save()};
+$("site").value=d.site||"";$("site").oninput=function(){clearQR();d.site=this.value;save()};
 var armed;$("reset").onclick=function(){if(!armed){armed=1;this.textContent="اضغط مرة أخرى للمسح";return}d={};save();location.reload()};calc();
+$("issue").onclick=function(){var m=$("vmsg"),btn=this,site=$("site").value.trim();clearQR();
+var done=Q.every(function(q,i){return d["a"+i]}),p=parseInt($("score").textContent,10);
+if(site.length<2){m.textContent="اكتب اسم المنشأة أو الموقع أولًا.";return}
+if(!done||isNaN(p)){m.textContent="أجب عن جميع البنود أولًا.";return}
+function fail(){btn.disabled=false;m.textContent="تعذر إصدار الرمز الآن."}
+btn.disabled=true;m.textContent="جارٍ الإصدار…";
+try{var c=window.OSH_SUPABASE_CONFIG;supabase.createClient(c.url,c.publishableKey,{auth:{persistSession:false}}).rpc("save_compliance_report",{p_site:site,p_pct:p}).then(function(r){if(r.error||!r.data)return fail();btn.disabled=false;var q=qrcode(0,"M");q.addData(new URL("report-check.html?c="+r.data,location.href).href);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});m.textContent="رمز التحقق: "+r.data},fail)}catch(e){fail()}};
 </script><script src="nav.js"></script></body></html>

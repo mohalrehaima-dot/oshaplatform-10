@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند أي تحديث للمحتوى ليُحدَّث التطبيق عند المستخدمين
-var VERSION = "osh-dict-sample-v63-new-project";
+var VERSION = "osh-dict-sample-v68-two-numbers";
 var ASSETS = [
   "./",
   "index.html",

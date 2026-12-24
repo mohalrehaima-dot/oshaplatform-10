@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>إحالات دورات اللغة الإنجليزية</title>
+<title>التسجيل في الدورات</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -14,7 +14,7 @@ header{background:#fff;border-bottom:4px solid #0A2A6B;padding:14px 16px}
 .brand img{height:64px;max-width:28%;object-fit:contain}
 h1{margin:0;color:#0A2A6B;font-size:21px;text-align:center}
 main{max-width:1040px;margin:auto;padding:20px 12px}
-input,button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid #c5cfe0}
+select,input,button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid #c5cfe0}
 button{background:#0A2A6B;color:#fff;border-color:#0A2A6B;cursor:pointer}
 button.alt{background:#fff;color:#0A2A6B}
 form{display:grid;gap:10px;max-width:340px;margin:40px auto;background:#fff;padding:20px;border-radius:12px}
@@ -40,7 +40,7 @@ tr{border-bottom:6px solid #eef2f9}td{border:0;padding:5px 10px}
 <body>
 <header><div class="brand">
   <img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء العالي للتدريب">
-  <h1>إحالات دورات اللغة الإنجليزية</h1>
+  <h1>التسجيل في الدورات</h1>
   <img src="logo.webp" alt="الدرع الذكي">
 </div></header>
 <main>
@@ -55,6 +55,7 @@ tr{border-bottom:6px solid #eef2f9}td{border:0;padding:5px 10px}
 <div id="app" hidden>
   <div id="total"></div>
   <div class="bar">
+    <select id="filter" aria-label="تصفية الدورات"><option value="all">كل الدورات</option><option value="en">الإنجليزية</option><option value="other">الدورات الأخرى</option></select>
     <button id="refresh">تحديث</button>
     <button id="logout" class="alt">خروج</button>
   </div>
@@ -71,6 +72,7 @@ tr{border-bottom:6px solid #eef2f9}td{border:0;padding:5px 10px}
 var cfg = window.OSH_SUPABASE_CONFIG;
 var sb = supabase.createClient(cfg.url, cfg.publishableKey);
 var $ = function (id) { return document.getElementById(id); };
+var isEnglish = function (r) { return /نجليزية/.test(r.course || ""); };
 var money = function (n) { return Number(n || 0).toFixed(2) + " ر.س"; };
 
 function el(tag, text, cls) {
@@ -98,7 +100,7 @@ async function load() {
     $("msg").textContent = "هذا الحساب لا يملك صلاحية عرض المسجلين.";
     return;
   }
-  var res = await sb.from("english_referrals").select("*").order("created_at", { ascending: false });
+  var res = await sb.from("course_registrations").select("*").order("created_at", { ascending: false });
   if (res.error) {
     $("msg").textContent = "تعذر جلب البيانات: " + res.error.message;
     return;
@@ -109,16 +111,20 @@ async function load() {
     var key = r.phone + "|" + r.course;
     r.duplicate = !!seen[key];
     seen[key] = true;
-    if (r.paid_at) { paid++; collected += Number(r.amount); share += Number(r.my_share); }
+    r.ref = "DS-" + r.id;
+    r.my_share = r.paid_at && isEnglish(r) ? Math.round(Number(r.amount) * 30) / 100 : 0;
+    if (r.paid_at) { paid++; collected += Number(r.amount); share += r.my_share; }
   });
 
   $("total").append(
-    el("span", "مستحقك (30%) عن المسددين"),
+    el("span", "مستحقك (30%) عن مسددي الإنجليزية"),
     el("b", money(share)),
     el("span", "المسجلون: " + res.data.length + "، المسددون: " + paid + "، المحصّل: " + money(collected))
   );
-  if (!res.data.length) { var empty = el("tr"), c = el("td", "لا يوجد مسجلون في دورات الإنجليزية بعد."); c.colSpan = 6; empty.append(c); $("list").append(empty); }
-  res.data.forEach(function (r) { $("list").append(card(r)); });
+  if (!res.data.length) { var empty = el("tr"), c = el("td", "لا يوجد مسجلون بعد."); c.colSpan = 6; empty.append(c); $("list").append(empty); }
+  var f = $("filter").value;
+  res.data.filter(function (r) { return f === "all" || (f === "en") === isEnglish(r); })
+    .forEach(function (r) { $("list").append(card(r)); });
 }
 
 function card(r) {
@@ -138,7 +144,7 @@ function card(r) {
 
   var row = el("div");
   if (r.paid_at) {
-    row.append(el("span", "مسدَّد " + money(r.amount) + " بتاريخ " + r.paid_at + "، حصتك " + money(r.my_share)));
+    row.append(el("span", "مسدَّد " + money(r.amount) + " بتاريخ " + r.paid_at + (isEnglish(r) ? "، حصتك " + money(r.my_share) : "")));
     var undo = el("button", "إلغاء السداد", "alt");
     undo.onclick = function () {
       if (confirm("إلغاء تأكيد سداد " + r.ref + "؟")) save(r.id, { status: "pending", amount: null, paid_at: null });
@@ -182,6 +188,7 @@ $("login").onsubmit = async function (e) {
   load();
 };
 $("refresh").onclick = load;
+$("filter").onchange = load;
 $("logout").onclick = async function () { await sb.auth.signOut(); $("list").replaceChildren(); load(); };
 load();
 </script>

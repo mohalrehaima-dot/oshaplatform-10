@@ -8,28 +8,42 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#f3f6fb;color:#14213d;font-family:Tajawal,"IBM Plex Sans Arabic",sans-serif}
-main{max-width:760px;margin:auto}
-h1{color:#0A2A6B;font-size:21px}
-input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #c5cfe0}
+body{margin:0;background:#eef2f9;color:#14213d;font-family:Tajawal,"IBM Plex Sans Arabic",sans-serif}
+header{background:#fff;border-bottom:4px solid #0A2A6B;padding:14px 16px}
+.brand{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand img{height:64px;max-width:28%;object-fit:contain}
+h1{margin:0;color:#0A2A6B;font-size:21px;text-align:center}
+main{max-width:1040px;margin:auto;padding:20px 12px}
+input,button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid #c5cfe0}
 button{background:#0A2A6B;color:#fff;border-color:#0A2A6B;cursor:pointer}
 button.alt{background:#fff;color:#0A2A6B}
-form{display:grid;gap:10px;max-width:340px}
-#total{background:#0A2A6B;color:#fff;border-radius:12px;padding:16px}
-#total b{display:block;font-size:30px}
-article{background:#fff;border:1px solid #dbe2ee;border-radius:12px;padding:14px;margin-top:10px}
-article p{margin:4px 0}
-.paid{border-right:5px solid #16834a}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.row input{width:150px}
-small{color:#5b6780}
-#msg{color:#a11d1d}
+form{display:grid;gap:10px;max-width:340px;margin:40px auto;background:#fff;padding:20px;border-radius:12px}
+#total{background:#0A2A6B;color:#fff;border-radius:12px;padding:18px;text-align:center}
+#total b{display:block;font-size:34px;margin:4px}
+.bar{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.wrap{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #dbe2ee}
+table{width:100%;border-collapse:collapse;text-align:center}
+th{background:#e3eaf7;color:#0A2A6B;padding:12px 8px}
+td{padding:12px 8px;border-top:1px solid #e6ebf4}
+tr.paid td{background:#edf8f1}
+td input{width:110px;margin-inline-end:6px}
+small{display:block;color:#5b6780}
+#msg{color:#a11d1d;text-align:center}
 [hidden]{display:none!important}
+@media(max-width:700px){
+.brand img{height:42px}h1{font-size:16px}
+thead{display:none}table,tbody,tr,td{display:block}
+tr{border-bottom:6px solid #eef2f9}td{border:0;padding:5px 10px}
+}
 </style>
 </head>
 <body>
+<header><div class="brand">
+  <img src="zarqaa-logo.webp" alt="معهد أكاديمية الزرقاء العالي للتدريب">
+  <h1>إحالات دورات اللغة الإنجليزية</h1>
+  <img src="logo.webp" alt="الدرع الذكي">
+</div></header>
 <main>
-<h1>إحالات دورات اللغة الإنجليزية</h1>
 <p id="msg" role="alert"></p>
 
 <form id="login" hidden>
@@ -40,11 +54,14 @@ small{color:#5b6780}
 
 <div id="app" hidden>
   <div id="total"></div>
-  <div class="row">
+  <div class="bar">
     <button id="refresh">تحديث</button>
     <button id="logout" class="alt">خروج</button>
   </div>
-  <div id="list"></div>
+  <div class="wrap"><table>
+    <thead><tr><th>رقم الإحالة</th><th>المتدرب</th><th>الجوال</th><th>الدورة</th><th>التسجيل</th><th>السداد</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table></div>
 </div>
 </main>
 
@@ -100,25 +117,26 @@ async function load() {
     el("b", money(share)),
     el("span", "المسجلون: " + res.data.length + "، المسددون: " + paid + "، المحصّل: " + money(collected))
   );
-  if (!res.data.length) $("list").append(el("p", "لا يوجد مسجلون في دورات الإنجليزية بعد."));
+  if (!res.data.length) { var empty = el("tr"), c = el("td", "لا يوجد مسجلون في دورات الإنجليزية بعد."); c.colSpan = 6; empty.append(c); $("list").append(empty); }
   res.data.forEach(function (r) { $("list").append(card(r)); });
 }
 
 function card(r) {
-  var box = el("article", null, r.paid_at ? "paid" : "");
-  var title = el("p");
-  title.append(el("strong", r.ref + "  " + r.full_name));
-  if (r.duplicate) title.append(el("small", "  (طلب مكرر)"));
+  var box = el("tr", null, r.paid_at ? "paid" : "");
+  var cell = function (node) { var c = el("td"); c.append(node); box.append(c); return c; };
+  cell(el("strong", r.ref));
+  var name = cell(el("span", r.full_name));
+  if (r.duplicate) name.append(el("small", "طلب مكرر"));
   var phone = el("a", r.phone);
-  var digits = String(r.phone || "").replace(/\D/g, "").replace(/^0/, "966");
-  phone.href = "https://wa.me/" + digits;
+  phone.href = "https://wa.me/" + String(r.phone || "").replace(/\D/g, "").replace(/^0/, "966");
   phone.target = "_blank";
   phone.rel = "noopener";
   phone.dir = "ltr";
-  box.append(title, phone, el("p", r.course),
-    el("small", (r.city || "") + "، سُجّل " + new Date(r.created_at).toLocaleDateString("ar-SA-u-ca-gregory")));
+  cell(phone);
+  cell(el("span", r.course)).append(el("small", r.city || ""));
+  cell(el("span", new Date(r.created_at).toLocaleDateString("ar-SA-u-ca-gregory")));
 
-  var row = el("div", null, "row");
+  var row = el("div");
   if (r.paid_at) {
     row.append(el("span", "مسدَّد " + money(r.amount) + " بتاريخ " + r.paid_at + "، حصتك " + money(r.my_share)));
     var undo = el("button", "إلغاء السداد", "alt");
@@ -131,7 +149,7 @@ function card(r) {
     input.type = "number";
     input.min = "1";
     input.step = "0.01";
-    input.placeholder = "المبلغ المسدد";
+    input.placeholder = "المبلغ";
     var ok = el("button", "تأكيد السداد");
     ok.onclick = function () {
       var amount = Number(input.value);
@@ -142,7 +160,7 @@ function card(r) {
     };
     row.append(input, ok);
   }
-  box.append(row);
+  cell(row);
   return box;
 }
 

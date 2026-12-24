@@ -55,7 +55,7 @@ tr{border-bottom:6px solid #eef2f9}td{border:0;padding:5px 10px}
 <div id="app" hidden>
   <div id="total"></div>
   <div class="bar">
-    <select id="filter" aria-label="تصفية الدورات"><option value="all">كل الدورات</option><option value="en">الإنجليزية</option><option value="other">الدورات الأخرى</option></select>
+    <select id="filter" aria-label="تصفية الدورات"><option value="all">كل الدورات</option><option value="unpaid">لم يسدد</option><option value="en">الإنجليزية</option><option value="other">الدورات الأخرى</option></select>
     <button id="refresh">تحديث</button>
     <button id="logout" class="alt">خروج</button>
   </div>
@@ -123,7 +123,7 @@ async function load() {
   );
   if (!res.data.length) { var empty = el("tr"), c = el("td", "لا يوجد مسجلون بعد."); c.colSpan = 6; empty.append(c); $("list").append(empty); }
   var f = $("filter").value;
-  res.data.filter(function (r) { return f === "all" || (f === "en") === isEnglish(r); })
+  res.data.filter(function (r) { return f === "all" || (f === "unpaid" ? !r.paid_at : (f === "en") === isEnglish(r)); })
     .forEach(function (r) { $("list").append(card(r)); });
 }
 
@@ -164,7 +164,15 @@ function card(r) {
       var today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
       save(r.id, { status: "paid", amount: amount, paid_at: today });
     };
-    row.append(input, ok);
+    var remind = el("button", "تذكير بالواتساب", "alt");
+    remind.onclick = function () {
+      var text = isEnglish(r)
+        ? "السلام عليكم، وصلنا طلبك في دورة اللغة الإنجليزية عبر منصة الدرع الذكي. هل أكملت التسجيل والسداد في معهد الزرقاء؟ وإن واجهتك مشكلة فنحن نساعدك.\n\nhttps://alzarqaa.edu.sa/reg.php"
+        : "السلام عليكم، وصلنا طلبك في دورة «" + r.course + "» عبر منصة الدرع الذكي. هل أكملت السداد؟ وإن واجهتك مشكلة فنحن نساعدك.";
+      var digits = String(r.phone || "").replace(/\D/g, "").replace(/^0/, "966");
+      window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    };
+    row.append(input, ok, remind);
   }
   cell(row);
   return box;

@@ -1,182 +1,171 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة مدير المعهد — طلبات التسجيل السريع</title>
-  <style>
-    body {
-      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-    }
-    .header-bar h1 {
-      margin: 0;
-      font-size: 20px;
-      color: #0a2540;
-    }
-    .header-bar a {
-      text-decoration: none;
-      background: #0a2540;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-  </style>
-  <script src="vendor/supabase-js-2.119.0.umd.js"></script>
-  <script src="supabase-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إحالات دورات اللغة الإنجليزية</title>
 <link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#f3f6fb;color:#14213d;font-family:Tajawal,"IBM Plex Sans Arabic",sans-serif}
+main{max-width:760px;margin:auto}
+h1{color:#0A2A6B;font-size:21px}
+input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #c5cfe0}
+button{background:#0A2A6B;color:#fff;border-color:#0A2A6B;cursor:pointer}
+button.alt{background:#fff;color:#0A2A6B}
+form{display:grid;gap:10px;max-width:340px}
+#total{background:#0A2A6B;color:#fff;border-radius:12px;padding:16px}
+#total b{display:block;font-size:30px}
+article{background:#fff;border:1px solid #dbe2ee;border-radius:12px;padding:14px;margin-top:10px}
+article p{margin:4px 0}
+.paid{border-right:5px solid #16834a}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row input{width:150px}
+small{color:#5b6780}
+#msg{color:#a11d1d}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header-bar">
-      <div>
-        <h1>لوحة مدير المعهد — معهد أكاديمية الزرقاء العالي للتدريب</h1>
-        <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">إدارة واعتماد طلبات التسجيل الواردة من منصة الدرع الذكي</p>
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <a href="osha.html" style="background: #0284c7;">صفحة الدورات</a>
-        <a href="index.html">القاموس التفاعلي</a>
-      </div>
-    </div>
+<main>
+<h1>إحالات دورات اللغة الإنجليزية</h1>
+<p id="msg" role="alert"></p>
 
-    <!-- قسم طلبات التسجيل السريع الواردة من صفحة الدورات -->
-    <section id="registrations-section" style="margin-top: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-        <div>
-          <h3 style="margin: 0; font-size: 18px; color: #0a2540; font-weight: 800;">طلبات التسجيل السريع (الدورات)</h3>
-          <p style="margin: 4px 0 0; font-size: 12px; color: #64748b;">تُحدَّث تلقائياً من صفحة التسجيل المباشر</p>
-        </div>
-        <button type="button" onclick="loadCourseRegistrations()" style="background: #0284c7; color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;">
-          تحديث القائمة ↻
-        </button>
-      </div>
+<form id="login" hidden>
+  <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required dir="ltr">
+  <input id="pass" type="password" placeholder="كلمة المرور" autocomplete="current-password" required dir="ltr">
+  <button>دخول</button>
+</form>
 
-      <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; text-align: right; font-size: 13px;">
-          <thead>
-            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; color: #334155;">
-              <th style="padding: 10px;">المتدرب</th>
-              <th style="padding: 10px;">الجوال</th>
-              <th style="padding: 10px;">الدورة والحضور</th>
-              <th style="padding: 10px;">المبلغ والدفع</th>
-              <th style="padding: 10px;">المنسق</th>
-              <th style="padding: 10px;">الحالة والإجراء</th>
-            </tr>
-          </thead>
-          <tbody id="registrations-tbody">
-            <tr><td colspan="6" style="padding: 16px; text-align: center; color: #64748b;">جاري تحميل الطلبات...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<div id="app" hidden>
+  <div id="total"></div>
+  <div class="row">
+    <button id="refresh">تحديث</button>
+    <button id="logout" class="alt">خروج</button>
   </div>
+  <div id="list"></div>
+</div>
+</main>
 
-  <script>
-    function getSupabase() {
-      if (window.supabaseClient) return window.supabaseClient;
-      if (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY) {
-        window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
-        return window.supabaseClient;
-      }
-      return null;
-    }
+<script src="vendor/supabase-js-2.119.0.umd.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+var cfg = window.OSH_SUPABASE_CONFIG;
+var sb = supabase.createClient(cfg.url, cfg.publishableKey);
+var $ = function (id) { return document.getElementById(id); };
+var money = function (n) { return Number(n || 0).toFixed(2) + " ر.س"; };
 
-    async function loadCourseRegistrations() {
-      const tbody = document.getElementById('registrations-tbody');
-      const sb = getSupabase();
-      
-      if (!sb) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding: 16px; text-align: center; color: #dc2626;">تعذر الاتصال بقاعدة البيانات (تأكد من وجود ملفات supabase-config.js و vendor/supabase-js-2.119.0.umd.js)</td></tr>';
-        return;
-      }
+function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
 
-      const { data, error } = await sb
-        .from('course_registrations')
-        .select('*')
-        .order('created_at', { ascending: false });
+function show(signedIn) {
+  $("login").hidden = signedIn;
+  $("app").hidden = !signedIn;
+}
 
-      if (error) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding: 16px; text-align: center; color: #dc2626;">خطأ في جلب البيانات: ' + error.message + '</td></tr>';
-        return;
-      }
+async function load() {
+  $("msg").textContent = "";
+  var session = (await sb.auth.getSession()).data.session;
+  if (!session) return show(false);
+  show(true);
+  $("list").replaceChildren();
+  $("total").replaceChildren();
 
-      if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding: 16px; text-align: center; color: #64748b;">لا توجد طلبات تسجيل جديدة حتى الآن.</td></tr>';
-        return;
-      }
+  var role = await sb.rpc("reg_role");
+  if (role.error || !role.data) {
+    $("msg").textContent = "هذا الحساب لا يملك صلاحية عرض المسجلين.";
+    return;
+  }
+  var res = await sb.from("english_referrals").select("*").order("created_at", { ascending: false });
+  if (res.error) {
+    $("msg").textContent = "تعذر جلب البيانات: " + res.error.message;
+    return;
+  }
 
-      tbody.innerHTML = data.map(row => {
-        const isApproved = row.status === 'approved';
-        const badge = isApproved
-          ? '<span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-weight:700;font-size:11px;">معتمد ✓</span>'
-          : '<span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-weight:700;font-size:11px;">بانتظار التأكيد</span>';
+  var collected = 0, share = 0, paid = 0, seen = {};
+  res.data.slice().reverse().forEach(function (r) {
+    var key = r.phone + "|" + r.course;
+    r.duplicate = !!seen[key];
+    seen[key] = true;
+    if (r.paid_at) { paid++; collected += Number(r.amount); share += Number(r.my_share); }
+  });
 
-        const actionBtn = isApproved
-          ? ''
-          : `<button onclick="approveRegistration('${row.id}')" style="background:#16a34a;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;margin-right:6px;">اعتماد</button>`;
+  $("total").append(
+    el("span", "مستحقك (30%) عن المسددين"),
+    el("b", money(share)),
+    el("span", "المسجلون: " + res.data.length + "، المسددون: " + paid + "، المحصّل: " + money(collected))
+  );
+  if (!res.data.length) $("list").append(el("p", "لا يوجد مسجلون في دورات الإنجليزية بعد."));
+  res.data.forEach(function (r) { $("list").append(card(r)); });
+}
 
-        const cleanPhone = (row.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '966');
+function card(r) {
+  var box = el("article", null, r.paid_at ? "paid" : "");
+  var title = el("p");
+  title.append(el("strong", r.ref + "  " + r.full_name));
+  if (r.duplicate) title.append(el("small", "  (طلب مكرر)"));
+  var phone = el("a", r.phone);
+  var digits = String(r.phone || "").replace(/\D/g, "").replace(/^0/, "966");
+  phone.href = "https://wa.me/" + digits;
+  phone.target = "_blank";
+  phone.rel = "noopener";
+  phone.dir = "ltr";
+  box.append(title, phone, el("p", r.course),
+    el("small", (r.city || "") + "، سُجّل " + new Date(r.created_at).toLocaleDateString("ar-SA-u-ca-gregory")));
 
-        return `
-          <tr style="border-bottom: 1px solid #f1f5f9;">
-            <td style="padding: 10px; font-weight: 700; color: #0f172a;">${row.full_name}</td>
-            <td style="padding: 10px;" dir="ltr">
-              <a href="https://wa.me/${cleanPhone}" target="_blank" style="color: #0284c7; font-weight: 700; text-decoration: none;">${row.phone}</a>
-            </td>
-            <td style="padding: 10px;">
-              <div style="font-weight: 700;">${row.course_name}</div>
-              <div style="font-size: 11px; color: #64748b;">${row.attendance_mode}</div>
-            </td>
-            <td style="padding: 10px;">
-              <div style="font-weight: 800; color: #0a2540;">${row.amount} ر.س</div>
-              <div style="font-size: 11px; color: #64748b;">${row.payment_method} ${row.transfer_sender_name ? '(' + row.transfer_sender_name + ')' : ''}</div>
-            </td>
-            <td style="padding: 10px; font-size: 12px;">${row.coordinator}</td>
-            <td style="padding: 10px;">${badge} ${actionBtn}</td>
-          </tr>
-        `;
-      }).join('');
-    }
+  var row = el("div", null, "row");
+  if (r.paid_at) {
+    row.append(el("span", "مسدَّد " + money(r.amount) + " بتاريخ " + r.paid_at + "، حصتك " + money(r.my_share)));
+    var undo = el("button", "إلغاء السداد", "alt");
+    undo.onclick = function () {
+      if (confirm("إلغاء تأكيد سداد " + r.ref + "؟")) save(r.id, { status: "pending", amount: null, paid_at: null });
+    };
+    row.append(undo);
+  } else {
+    var input = el("input");
+    input.type = "number";
+    input.min = "1";
+    input.step = "0.01";
+    input.placeholder = "المبلغ المسدد";
+    var ok = el("button", "تأكيد السداد");
+    ok.onclick = function () {
+      var amount = Number(input.value);
+      if (!(amount > 0)) { input.focus(); return; }
+      if (!confirm("تأكيد سداد " + money(amount) + " للطلب " + r.ref + "؟")) return;
+      var today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
+      save(r.id, { status: "paid", amount: amount, paid_at: today });
+    };
+    row.append(input, ok);
+  }
+  box.append(row);
+  return box;
+}
 
-    async function approveRegistration(id) {
-      const sb = getSupabase();
-      if (!sb) return;
-      const { error } = await sb
-        .from('course_registrations')
-        .update({ status: 'approved' })
-        .eq('id', id);
+async function save(id, values) {
+  var res = await sb.from("course_registrations").update(values).eq("id", id).select("id");
+  if (res.error || !res.data.length) {
+    $("msg").textContent = "لم يُحفظ التغيير. " + (res.error ? res.error.message : "تحقق من صلاحية حسابك.");
+    scrollTo(0, 0);
+    return;
+  }
+  load();
+}
 
-      if (!error) {
-        loadCourseRegistrations();
-      } else {
-        alert('تعذر الاعتماد: ' + error.message);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(loadCourseRegistrations, 400);
-    });
-  </script>
+$("login").onsubmit = async function (e) {
+  e.preventDefault();
+  var res = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("pass").value });
+  if (res.error) { $("msg").textContent = "تعذر الدخول. تحقق من البريد وكلمة المرور."; return; }
+  $("pass").value = "";
+  load();
+};
+$("refresh").onclick = load;
+$("logout").onclick = async function () { await sb.auth.signOut(); $("list").replaceChildren(); load(); };
+load();
+</script>
 </body>
 </html>

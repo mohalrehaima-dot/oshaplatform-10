@@ -144,7 +144,7 @@ function card(r) {
 
   var row = el("div");
   if (r.paid_at) {
-    row.append(el("span", "مسدَّد " + money(r.amount) + " بتاريخ " + r.paid_at + (isEnglish(r) ? "، حصتك " + money(r.my_share) : "")));
+    row.append(el("span", "مسدَّد " + money(r.amount) + (r.payment_method ? " (" + r.payment_method + ")" : "") + " بتاريخ " + r.paid_at + (isEnglish(r) ? "، حصتك " + money(r.my_share) : "")));
     var undo = el("button", "إلغاء السداد", "alt");
     undo.onclick = function () {
       if (confirm("إلغاء تأكيد سداد " + r.ref + "؟")) save(r.id, { status: "pending", amount: null, paid_at: null });
@@ -156,13 +156,19 @@ function card(r) {
     input.min = "1";
     input.step = "0.01";
     input.placeholder = "المبلغ";
+    var method = el("select");
+    method.setAttribute("aria-label", "طريقة الدفع");
+    ["طريقة الدفع", "كاش", "تحويل بنكي", "بطاقة / مدى", "تقسيط"].forEach(function (m, i) {
+      var o = el("option", m); o.value = i ? m : ""; method.append(o);
+    });
     var ok = el("button", "تأكيد السداد");
     ok.onclick = function () {
       var amount = Number(input.value);
       if (!(amount > 0)) { input.focus(); return; }
-      if (!confirm("تأكيد سداد " + money(amount) + " للطلب " + r.ref + "؟")) return;
+      if (!method.value) { method.focus(); return; }
+      if (!confirm("تأكيد سداد " + money(amount) + " (" + method.value + ") للطلب " + r.ref + "؟")) return;
       var today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
-      save(r.id, { status: "paid", amount: amount, paid_at: today });
+      save(r.id, { status: "paid", amount: amount, paid_at: today, payment_method: method.value });
     };
     var remind = el("button", "تذكير بالواتساب", "alt");
     remind.onclick = function () {
@@ -172,7 +178,7 @@ function card(r) {
       var digits = String(r.phone || "").replace(/\D/g, "").replace(/^0/, "966");
       window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     };
-    row.append(input, ok, remind);
+    row.append(input, method, ok, remind);
   }
   cell(row);
   return box;
